@@ -125,8 +125,8 @@ const pieces=[
  ['الكريم الليلي','للبشرة · 90 مل','قبل النوم على وجه نظيف لإحساس بالترطيب حتى الصباح.',['مساءً'],4],
  ['الغسول النسائي','للمنطقة الحساسة · 120 غ','تنظيف لطيف للاستخدام الخارجي فقط، اتبعي تعليمات العبوة.',['حسب الحاجة'],2]];
 const pk=document.getElementById('picker'),st=document.getElementById('stage');
-pk.innerHTML=pieces.map((p,i)=>`<button class="pk" type="button" aria-pressed="${i===0}" data-i="${i}"><img src="'+BASE_IMG+'aloe-piece-${p[4]}.webp" alt=""><span>${p[0]}</span></button>`).join('');
-const show=i=>{const p=pieces[i];st.innerHTML=`<div class="ph"><img src="'+BASE_IMG+'aloe-piece-${p[4]}.webp" alt="${p[0]}"></div><div><small>القطعة ${i+1} من 7 · ${p[1]}</small><h3>${p[0]}</h3><p>${p[2]}</p><div class="when">${p[3].map(w=>`<span>${w}</span>`).join('')}</div></div>`;[...pk.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
+pk.innerHTML=pieces.map((p,i)=>`<button class="pk" type="button" aria-pressed="${i===0}" data-i="${i}"><img src="${BASE_IMG}aloe-piece-${p[4]}.webp" alt=""><span>${p[0]}</span></button>`).join('');
+const show=i=>{const p=pieces[i];st.innerHTML=`<div class="ph"><img src="${BASE_IMG}aloe-piece-${p[4]}.webp" alt="${p[0]}"></div><div><small>القطعة ${i+1} من 7 · ${p[1]}</small><h3>${p[0]}</h3><p>${p[2]}</p><div class="when">${p[3].map(w=>`<span>${w}</span>`).join('')}</div></div>`;[...pk.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i))};
 pk.addEventListener('click',e=>{const b=e.target.closest('.pk');if(b)show(+b.dataset.i)});show(0);
 
 const cmp=document.getElementById('cmp'),cr=document.getElementById('cmpR');
