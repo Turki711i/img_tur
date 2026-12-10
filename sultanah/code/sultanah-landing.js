@@ -7,7 +7,7 @@
   'use strict';
 
   /* ---------- الإعدادات: عدّل هنا فقط ---------- */
-  var B = B + '';
+  var B = 'https://cdn.jsdelivr.net/gh/Turki711i/img_tur@60aab3098caf900ee9e28be7a5f6c0fa8f3306fa/sultanah/aloe/';
   var CONFIG = {
     // رقم منتج بوكس الألوفيرا (من الرابط /p1721311367)
     productIds: ['1721311367'],
