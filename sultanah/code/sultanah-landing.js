@@ -114,8 +114,10 @@
       '<p class="ssl-note">المنتجات المفتوحة أو المستخدمة تخضع لشروط سياسة الاسترجاع</p>' + RULE + '</section>';
   }
 
-  /* مكان الإدراج: بعد قسم تفاصيل المنتج في ثيم سلة، وإلا قبل الفوتر */
+  /* مكان الإدراج: قبل "منتجات مشابهة"، وإلا بعد تفاصيل المنتج، وإلا قبل الفوتر */
   function findAnchor() {
+    var related = document.querySelector('.container--product-details .s-before-related');
+    if (related) return { el: related, pos: 'beforebegin' };
     var details = document.querySelector('.container--product-details');
     if (details) return { el: details, pos: 'afterend' };
     var footer = document.querySelector('footer');
