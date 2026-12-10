@@ -1,0 +1,125 @@
+/* =========================================================
+   أسرار السلطانة — هوية "خزانة السلطانة" + أقسام صفحة الهبوط
+   الصقه في: تصميم المتجر ← تخصيص الثيم ← تخصيص باستخدام CSS
+   ========================================================= */
+
+/* 1) الخطوط — مستضافة على GitHub عبر jsDelivr */
+@font-face{font-family:"Thmanyah Display";src:url("https://cdn.jsdelivr.net/gh/Turki711i/img_tur@60aab3098caf900ee9e28be7a5f6c0fa8f3306fa/sultanah/fonts/thmanyahserifdisplay-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Thmanyah Display";src:url("https://cdn.jsdelivr.net/gh/Turki711i/img_tur@60aab3098caf900ee9e28be7a5f6c0fa8f3306fa/sultanah/fonts/thmanyahserifdisplay-Black.woff2") format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"Thmanyah Text";src:url("https://cdn.jsdelivr.net/gh/Turki711i/img_tur@60aab3098caf900ee9e28be7a5f6c0fa8f3306fa/sultanah/fonts/thmanyahseriftext-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url("https://cdn.jsdelivr.net/gh/Turki711i/img_tur@60aab3098caf900ee9e28be7a5f6c0fa8f3306fa/sultanah/fonts/thmanyahsans-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url("https://cdn.jsdelivr.net/gh/Turki711i/img_tur@60aab3098caf900ee9e28be7a5f6c0fa8f3306fa/sultanah/fonts/thmanyahsans-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Thmanyah Sans";src:url("https://cdn.jsdelivr.net/gh/Turki711i/img_tur@60aab3098caf900ee9e28be7a5f6c0fa8f3306fa/sultanah/fonts/thmanyahsans-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+
+/* 2) متغيرات الهوية */
+:root{
+  --ss-bg:#FAF4EB; --ss-wine:#5E1A26; --ss-wine-2:#4A121C;
+  --ss-gold:#B08D4C; --ss-gold-2:#D9BC7F; --ss-ink:#2B1A1C;
+  --ss-muted:#6B5A50; --ss-line:#E6D8C3; --ss-card:#FFFFFF;
+  --ss-display:"Thmanyah Display","Thmanyah Sans",serif;
+  --ss-text:"Thmanyah Text","Thmanyah Sans",serif;
+  --ss-sans:"Thmanyah Sans",system-ui,sans-serif;
+  /* متغيرات ثيم سلة (Twilight) — تلوّن الأزرار والروابط الأساسية */
+  --color-primary:#5E1A26; --color-primary-dark:#4A121C;
+  --color-primary-light:#7A2A38; --color-primary-reverse:#FAF4EB;
+  --font-main:"Thmanyah Sans";
+}
+
+/* 3) الهوية العامة للمتجر */
+body,.bg-storeBG{background-color:var(--ss-bg)!important}
+body{color:var(--ss-ink);font-family:var(--ss-sans)}
+h1,h2,h3{font-family:var(--ss-display);color:var(--ss-wine)}
+::selection{background:var(--ss-gold-2);color:var(--ss-wine)}
+
+/* =========================================================
+   4) أقسام صفحة الهبوط (كلها تبدأ بـ .ssl لعزلها عن الثيم)
+   ========================================================= */
+.ssl{direction:rtl;font-family:var(--ss-sans);color:var(--ss-ink);margin:40px auto 0;max-width:1100px;padding:0 16px;display:flex;flex-direction:column;gap:28px;line-height:1.7}
+.ssl *{box-sizing:border-box}
+.ssl img{display:block;max-width:100%}
+.ssl-sec{position:relative;background:var(--ss-bg);border:1.5px solid var(--ss-gold);padding:44px 22px 40px;text-align:center}
+.ssl-sec::before{content:"";position:absolute;inset:7px;border:.75px solid rgba(176,141,76,.45);pointer-events:none}
+.ssl-dark{background:var(--ss-wine);border-color:var(--ss-gold-2)}
+.ssl-dark::before{border-color:rgba(217,188,127,.4)}
+.ssl-eb{font-weight:500;font-size:15px;color:var(--ss-gold);letter-spacing:.3px;margin:0}
+.ssl-h{font-family:var(--ss-display);font-weight:900;color:var(--ss-wine);font-size:clamp(30px,6vw,56px);line-height:1.25;margin:6px 0 4px}
+.ssl-s{font-family:var(--ss-text);color:var(--ss-muted);font-size:clamp(16px,2.4vw,21px);margin:0}
+.ssl-dark .ssl-eb{color:var(--ss-gold-2)} .ssl-dark .ssl-h{color:#F6EAD2} .ssl-dark .ssl-s{color:#E7D3BF}
+.ssl-rule{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0}
+.ssl-rule i{width:48px;height:1px;background:var(--ss-gold)} .ssl-rule b{width:6px;height:6px;transform:rotate(45deg);background:var(--ss-gold)}
+.ssl-note{font-size:13px;color:#8A776B;margin:18px 0 0}
+.ssl-dark .ssl-note{color:#D9C3AC}
+
+/* القوس */
+.ssl-arch{position:relative;margin:26px auto 0;max-width:760px;aspect-ratio:16/9;overflow:hidden;background:#F3EADD;
+  border-radius:50% 50% 4px 4px/28% 28% 4px 4px;
+  box-shadow:0 0 0 1.5px var(--ss-gold),0 0 0 8px var(--ss-bg),0 0 0 9.5px rgba(176,141,76,.55),0 24px 44px -26px rgba(94,26,38,.4)}
+.ssl-dark .ssl-arch{box-shadow:0 0 0 1.5px var(--ss-gold-2),0 0 0 8px var(--ss-wine),0 0 0 9.5px rgba(217,188,127,.5)}
+.ssl-arch img{width:100%;height:100%;object-fit:cover;object-position:center 70%}
+.ssl-key{display:block;width:34px;height:46px;margin:22px auto -18px;position:relative;z-index:2}
+
+/* بطاقات */
+.ssl-grid{display:grid;gap:14px;margin-top:28px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ssl-grid-3{grid-template-columns:repeat(1,minmax(0,1fr))}
+.ssl-card{background:var(--ss-card);border:1px solid var(--ss-line);border-radius:4px;padding:20px 14px 18px}
+.ssl-card svg{width:44px;height:44px}
+.ssl-card h3{font-family:var(--ss-display);font-weight:700;font-size:20px;color:var(--ss-wine);margin:8px 0 2px}
+.ssl-card p{font-family:var(--ss-text);font-size:14.5px;color:var(--ss-muted);margin:0}
+
+/* قبل وبعد */
+.ssl-ba{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
+.ssl-ba figure{position:relative;margin:0;aspect-ratio:3/4;overflow:hidden;border-radius:50% 50% 4px 4px/18% 18% 4px 4px;box-shadow:0 0 0 1.5px var(--ss-gold),0 0 0 6px var(--ss-bg),0 0 0 7px rgba(176,141,76,.5)}
+.ssl-ba img{width:100%;height:100%;object-fit:cover}
+.ssl-ba figcaption{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-family:var(--ss-display);font-weight:700;font-size:18px;padding:4px 22px;border-radius:2px}
+.ssl-ba .b1 figcaption{background:var(--ss-bg);color:var(--ss-wine);border:1px solid var(--ss-gold)}
+.ssl-ba .b2 figcaption{background:var(--ss-wine);color:var(--ss-gold-2)}
+
+/* جدول المقارنة */
+.ssl-tbl{width:100%;border-collapse:collapse;margin-top:24px;background:#fff;border:1.5px solid var(--ss-gold);font-size:14.5px}
+.ssl-tbl th,.ssl-tbl td{padding:12px 8px;border-top:1px solid var(--ss-line);text-align:center;vertical-align:middle}
+.ssl-tbl th{font-family:var(--ss-display);font-weight:700;font-size:17px;color:var(--ss-muted)}
+.ssl-tbl th.us{background:var(--ss-wine);color:var(--ss-gold-2)}
+.ssl-tbl td:first-child{text-align:right;font-weight:500}
+.ssl-tbl td.us{background:rgba(94,26,38,.06);color:var(--ss-wine);font-weight:700}
+.ssl-tbl td.them{color:#8A776B}
+.ssl-ok{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--ss-wine);color:var(--ss-gold-2);align-items:center;justify-content:center;font-size:12px;margin-inline-start:6px;vertical-align:middle}
+
+/* الثقة */
+.ssl-big{font-family:var(--ss-display);font-weight:900;color:var(--ss-gold-2);font-size:clamp(84px,16vw,150px);line-height:1;margin:18px 0 6px;direction:ltr}
+.ssl-pills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+.ssl-pills span{border:1px solid var(--ss-gold-2);color:var(--ss-gold-2);font-weight:500;font-size:14px;padding:6px 16px;border-radius:40px}
+
+/* الروتين */
+.ssl-rt{display:grid;gap:12px;margin-top:26px;grid-template-columns:1fr}
+.ssl-ri{display:grid;grid-template-columns:110px 1fr;background:#fff;border:1px solid var(--ss-line);border-radius:4px;overflow:hidden;text-align:right}
+.ssl-ri img{width:110px;height:120px;object-fit:cover;background:#F3EADD}
+.ssl-ri div{padding:14px 16px}
+.ssl-ri small{display:block;font-weight:700;font-size:12.5px;color:var(--ss-gold)}
+.ssl-ri h3{font-family:var(--ss-display);font-weight:700;font-size:20px;color:var(--ss-wine);margin:2px 0}
+.ssl-ri p{font-family:var(--ss-text);font-size:14px;color:var(--ss-muted);margin:0}
+
+/* الاقتباس */
+.ssl-q{position:relative;background:#fff;border:1px solid var(--ss-line);margin:44px auto 0;max-width:640px;padding:40px 22px 24px}
+.ssl-q::before{content:"“";position:absolute;top:-28px;left:50%;transform:translateX(-50%);width:56px;height:56px;border-radius:50%;background:var(--ss-wine);color:var(--ss-gold-2);font-family:var(--ss-display);font-weight:900;font-size:48px;line-height:72px}
+.ssl-q blockquote{margin:0;font-family:var(--ss-display);font-weight:700;font-size:clamp(20px,3.6vw,30px);color:var(--ss-wine);line-height:1.6}
+.ssl-q cite{display:block;margin-top:12px;font-style:normal;font-weight:500;font-size:14px;color:var(--ss-gold)}
+
+/* الأزرار */
+.ssl-btn{display:inline-block;margin-top:24px;background:var(--ss-wine);color:var(--ss-gold-2)!important;font-family:var(--ss-sans);font-weight:700;font-size:17px;padding:13px 38px;border:0;border-radius:2px;text-decoration:none;cursor:pointer;min-height:44px;box-shadow:inset 0 0 0 1px rgba(217,188,127,.5)}
+.ssl-btn:hover{background:var(--ss-wine-2)}
+.ssl-dark .ssl-btn{background:var(--ss-gold-2);color:var(--ss-wine)!important}
+.ssl-btn:focus-visible{outline:2px solid var(--ss-gold);outline-offset:3px}
+
+/* الشاشات الأكبر */
+@media (min-width:768px){
+  .ssl-sec{padding:60px 48px 54px}
+  .ssl-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .ssl-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .ssl-card{padding:26px 20px 22px} .ssl-card h3{font-size:23px} .ssl-card p{font-size:15.5px}
+  .ssl-ba{gap:20px} .ssl-ba figure{aspect-ratio:4/5} .ssl-ba figcaption{font-size:22px}
+  .ssl-tbl{font-size:17px} .ssl-tbl th{font-size:20px} .ssl-tbl th,.ssl-tbl td{padding:16px 14px}
+  .ssl-rt{grid-template-columns:1fr 1fr;gap:16px}
+  .ssl-ri{grid-template-columns:140px 1fr} .ssl-ri img{width:140px;height:150px}
+  .ssl-note{font-size:14px}
+}
+@media (prefers-reduced-motion:no-preference){.ssl-btn{transition:background .2s}}
