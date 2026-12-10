@@ -179,10 +179,10 @@
   function ensure() {
     if (pending) return;
     pending = true;
-    (window.requestAnimationFrame || setTimeout)(function () {
+    setTimeout(function () {
       pending = false;
-      if (!document.getElementById(ID)) mount();
-    });
+      try { if (!document.getElementById(ID)) mount(); } catch (e) { /* لا نكسر الصفحة أبداً */ }
+    }, 50);
   }
   function start() {
     ensure();
