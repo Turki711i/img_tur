@@ -173,15 +173,25 @@
     });
   }
 
-  // صفحة الهبوط تُبنى بـ React: ننتظر اكتمالها، ونعيد الإدراج لو أُعيد رسم الصفحة
-  function start() {
-    mount();
-    var main = document.querySelector('main');
-    if (main && window.MutationObserver) {
-      new MutationObserver(function () { if (!document.getElementById(ID)) mount(); })
-        .observe(main, { childList: true });
-    }
+  // صفحة الهبوط تُبنى بـ React وقد تعيد رسم المحتوى بعد التحميل،
+  // فنراقب الصفحة ونعيد تركيب الأقسام إذا انمسحت (فحص خفيف ومؤجّل)
+  var pending = false;
+  function ensure() {
+    if (pending) return;
+    pending = true;
+    (window.requestAnimationFrame || setTimeout)(function () {
+      pending = false;
+      if (!document.getElementById(ID)) mount();
+    });
   }
-  if (document.readyState === 'complete') setTimeout(start, 300);
-  else window.addEventListener('load', function () { setTimeout(start, 300); });
+  function start() {
+    ensure();
+    if (window.MutationObserver && document.body) {
+      new MutationObserver(ensure).observe(document.body, { childList: true, subtree: true });
+    }
+    // احتياط إضافي أول 20 ثانية
+    var n = 0, t = setInterval(function () { ensure(); if (++n >= 20) clearInterval(t); }, 1000);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
 })();
