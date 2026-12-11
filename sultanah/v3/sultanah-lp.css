@@ -1,0 +1,250 @@
+/* =========================================================
+   أسرار السلطانة — صفحة هبوط "بوكس الألوفيرا" · الإصدار 3
+   الصقه في: صفحة الهبوط ← التخصيص ← CSS
+   كل التنسيقات محصورة داخل #ssl-aloe-landing فلا تمس عناصر سلة،
+   ما عدا خلفية الصفحة ولون شريط الطلب الأصلي (آخر الملف).
+   الخطوط: Thmanyah Sans + Thmanyah Serif Display فقط.
+   ========================================================= */
+
+@font-face{font-family:"SX Display";src:url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@bf2d56e842ee9f57fab6066eab909b497523d748/sultanah/fonts/thmanyahserifdisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}
+@font-face{font-family:"SX Display";src:url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@bf2d56e842ee9f57fab6066eab909b497523d748/sultanah/fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"SX Sans";src:url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@bf2d56e842ee9f57fab6066eab909b497523d748/sultanah/fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"SX Sans";src:url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@bf2d56e842ee9f57fab6066eab909b497523d748/sultanah/fonts/thmanyahsans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"SX Sans";src:url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@bf2d56e842ee9f57fab6066eab909b497523d748/sultanah/fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+
+/* ---------- الأساس ---------- */
+#ssl-aloe-landing{
+  --bg:#FAF4EB;--card:#FFFFFF;--wine:#5E1A26;--wine2:#46121C;--gold:#B08D4C;--gold2:#D9BC7F;
+  --ink:#2B1A1C;--mut:#6B5A50;--line:#E8DCC8;--soft:#F3EADD;
+  --d:"SX Display","SX Sans",serif;--s:"SX Sans",system-ui,-apple-system,sans-serif;
+  --r:18px;--max:1120px;
+  display:block;width:100%;direction:rtl;text-align:right;background:var(--bg);color:var(--ink);
+  font:400 16px/1.65 var(--s);-webkit-font-smoothing:antialiased;overflow-x:clip;padding-bottom:110px
+}
+#ssl-aloe-landing *,#ssl-aloe-landing *::before,#ssl-aloe-landing *::after{box-sizing:border-box;min-width:0}
+#ssl-aloe-landing img{max-width:100%;display:block}
+#ssl-aloe-landing h1,#ssl-aloe-landing h2,#ssl-aloe-landing h3{font-family:var(--d);color:var(--wine);margin:0;line-height:1.2;text-wrap:balance;letter-spacing:0}
+#ssl-aloe-landing p{margin:0}
+#ssl-aloe-landing button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ssl-aloe-landing a{color:inherit;-webkit-tap-highlight-color:transparent}
+#ssl-aloe-landing :focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:6px}
+#ssl-aloe-landing .sx-in{max-width:var(--max);margin:0 auto;padding-inline:18px}
+#ssl-aloe-landing .sx-sec{padding-block:34px 6px;scroll-margin-top:64px}
+#ssl-aloe-landing .sx-eb{font-size:14px;font-weight:500;color:var(--gold)}
+#ssl-aloe-landing .sx-h2{font-size:clamp(26px,4.4vw,38px);font-weight:900;margin-top:2px}
+#ssl-aloe-landing .sx-lead{color:var(--mut);font-size:16px;margin-top:6px;max-width:56ch}
+#ssl-aloe-landing .sx-note{font-size:13px;color:#8A776B;margin-top:10px}
+#ssl-aloe-landing .sx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 30px;border:0;border-radius:14px;background:var(--wine);color:var(--bg);font-weight:700;font-size:17px;text-decoration:none;box-shadow:inset 0 0 0 1px rgba(217,188,127,.45),0 10px 24px -14px rgba(94,26,38,.7);transition:background .2s,transform .2s}
+#ssl-aloe-landing .sx-btn:hover{background:var(--wine2)}
+#ssl-aloe-landing .sx-btn:active{transform:scale(.98)}
+#ssl-aloe-landing .sx-btn.gold{background:var(--gold2);color:var(--wine);box-shadow:none}
+#ssl-aloe-landing .sx-ghost{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:1px solid var(--gold);border-radius:12px;color:var(--wine);font-weight:700;text-decoration:none;background:transparent}
+#ssl-aloe-landing .sx-snap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 18px 8px;margin-inline:-18px;overscroll-behavior-x:contain}
+#ssl-aloe-landing .sx-snap::-webkit-scrollbar{display:none}
+
+/* ---------- الشريط العلوي والشعار ---------- */
+#ssl-aloe-landing .sx-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
+#ssl-aloe-landing .sx-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+#ssl-aloe-landing .sx-logo img{height:46px;width:auto;object-fit:contain}
+#ssl-aloe-landing .sx-logo span{font-family:var(--d);font-weight:900;font-size:19px;color:var(--wine)}
+#ssl-aloe-landing .sx-shop{font-size:14px;font-weight:700;color:var(--wine);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px;white-space:nowrap}
+
+/* ---------- التبويبات الثابتة ---------- */
+#ssl-aloe-landing .sx-tabs{position:sticky;top:0;z-index:40;background:var(--bg);border-block:1px solid var(--line)}
+#ssl-aloe-landing .sx-tabs .sx-row{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:9px 18px;max-width:var(--max);margin:0 auto}
+#ssl-aloe-landing .sx-tabs .sx-row::-webkit-scrollbar{display:none}
+#ssl-aloe-landing .sx-tabs a{flex:none;text-decoration:none;color:var(--mut);font-weight:500;font-size:14.5px;padding:0 14px;min-height:40px;border-radius:40px;display:flex;align-items:center;white-space:nowrap;transition:background .2s,color .2s}
+#ssl-aloe-landing .sx-tabs a.on{background:var(--wine);color:var(--bg)}
+#ssl-aloe-landing .sx-tabs .sx-go{display:none}
+
+/* ---------- الواجهة ---------- */
+#ssl-aloe-landing .sx-hero{display:grid;gap:22px;padding-block:6px 10px}
+#ssl-aloe-landing .sx-arch{position:relative;aspect-ratio:16/10;border-radius:50% 50% 10px 10px/30% 30% 10px 10px;overflow:hidden;background:var(--soft);box-shadow:0 0 0 1.5px var(--gold),0 0 0 8px var(--bg),0 0 0 9.5px rgba(176,141,76,.5),0 28px 50px -30px rgba(94,26,38,.55)}
+#ssl-aloe-landing .sx-arch img{width:100%;height:100%;object-fit:cover;object-position:center 70%}
+#ssl-aloe-landing .sx-key{display:block;width:32px;height:44px;margin:0 auto -16px;position:relative;z-index:2}
+#ssl-aloe-landing .sx-copy{text-align:center}
+#ssl-aloe-landing .sx-copy h1{font-size:clamp(32px,6.4vw,54px);font-weight:900;line-height:1.1}
+#ssl-aloe-landing .sx-rate{display:inline-flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:6px 8px;margin-top:10px;font-size:14.5px;color:var(--ink)}
+#ssl-aloe-landing .sx-stars{display:inline-flex;gap:1px;color:var(--gold)}
+#ssl-aloe-landing .sx-stars svg{width:17px;height:17px}
+#ssl-aloe-landing .sx-rate b{font-weight:700}
+#ssl-aloe-landing .sx-rate small{display:block;width:100%;font-size:12.5px;color:#8A776B}
+#ssl-aloe-landing .sx-copy .sx-lead{margin:10px auto 0}
+#ssl-aloe-landing .sx-buyrow{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:18px}
+#ssl-aloe-landing .sx-price{font-family:var(--d);font-weight:900;font-size:30px;color:var(--wine);line-height:1}
+#ssl-aloe-landing .sx-price small{font-family:var(--s);font-weight:400;font-size:13px;color:var(--mut);margin-inline-start:6px}
+#ssl-aloe-landing .sx-inst-mini{font-size:13.5px;color:var(--mut)}
+#ssl-aloe-landing .sx-inst-mini b{color:var(--wine)}
+#ssl-aloe-landing .sx-copy .sx-btn{width:100%;max-width:380px}
+#ssl-aloe-landing .sx-trust{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:16px}
+#ssl-aloe-landing .sx-trust span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:500;color:var(--wine);background:var(--card);border:1px solid var(--line);padding:6px 12px;border-radius:40px;white-space:nowrap}
+#ssl-aloe-landing .sx-trust svg{width:15px;height:15px;flex:none}
+
+/* ---------- بنر التقسيط ---------- */
+#ssl-aloe-landing .sx-inst{position:relative;margin-top:30px;background:var(--wine);color:var(--bg);border-radius:var(--r);padding:24px 20px;overflow:hidden;isolation:isolate}
+#ssl-aloe-landing .sx-inst::before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,188,127,.35);border-radius:12px;pointer-events:none}
+#ssl-aloe-landing .sx-inst::after{content:"";position:absolute;width:260px;height:340px;left:-90px;bottom:-200px;border:1.5px solid rgba(217,188,127,.22);border-radius:130px 130px 0 0;z-index:-1}
+#ssl-aloe-landing .sx-inst h2{color:#F6EAD2;font-size:clamp(24px,4vw,32px);font-weight:900}
+#ssl-aloe-landing .sx-inst p{color:#E7D3BF;margin-top:4px}
+#ssl-aloe-landing .sx-prov{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+#ssl-aloe-landing .sx-prov span{background:var(--bg);color:var(--wine);font-weight:700;font-size:15px;padding:6px 16px;border-radius:40px}
+#ssl-aloe-landing .sx-plan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px;position:relative}
+#ssl-aloe-landing .sx-plan::before{content:"";position:absolute;top:21px;inset-inline:12%;height:1px;background:rgba(217,188,127,.45)}
+#ssl-aloe-landing .sx-plan div{position:relative;text-align:center}
+#ssl-aloe-landing .sx-plan i{display:grid;place-items:center;width:42px;height:42px;margin:0 auto;border-radius:50%;background:var(--wine2);border:1.5px solid var(--gold2);font-style:normal;font-family:var(--d);font-weight:900;color:var(--gold2);font-size:17px}
+#ssl-aloe-landing .sx-plan div:first-child i{background:var(--gold2);color:var(--wine)}
+#ssl-aloe-landing .sx-plan b{display:block;margin-top:8px;font-family:var(--d);font-size:17px;color:#F6EAD2;white-space:nowrap}
+#ssl-aloe-landing .sx-plan small{display:block;font-size:12.5px;color:#D9C3AC}
+#ssl-aloe-landing .sx-inst .sx-note{color:#D9C3AC}
+
+/* ---------- المزايا ---------- */
+#ssl-aloe-landing .sx-perk{flex:0 0 44%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 12px;text-align:center}
+#ssl-aloe-landing .sx-perk svg{width:40px;height:40px;margin:0 auto}
+#ssl-aloe-landing .sx-perk h3{font-size:19px;font-weight:700;margin-top:8px}
+#ssl-aloe-landing .sx-perk p{font-size:14px;color:var(--mut);margin-top:2px;line-height:1.55}
+
+/* ---------- داخل البوكس ---------- */
+#ssl-aloe-landing .sx-pick{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;padding:16px 2px 6px}
+#ssl-aloe-landing .sx-pick::-webkit-scrollbar{display:none}
+#ssl-aloe-landing .sx-pk{flex:none;width:68px;border:0;background:none;padding:0;text-align:center;color:var(--mut);font-size:12.5px;font-weight:500}
+#ssl-aloe-landing .sx-pk img{width:68px;height:68px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s}
+#ssl-aloe-landing .sx-pk[aria-pressed=true]{color:var(--wine)}
+#ssl-aloe-landing .sx-pk[aria-pressed=true] img{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--gold);transform:translateY(-2px)}
+#ssl-aloe-landing .sx-pk span{display:block;margin-top:6px;white-space:nowrap}
+#ssl-aloe-landing .sx-stage{display:grid;grid-template-columns:40% 1fr;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-top:10px}
+#ssl-aloe-landing .sx-stage .sx-ph{aspect-ratio:4/5;border-radius:50% 50% 10px 10px/26% 26% 10px 10px;overflow:hidden;background:var(--soft);box-shadow:0 0 0 1px var(--gold)}
+#ssl-aloe-landing .sx-stage .sx-ph img{width:100%;height:100%;object-fit:cover}
+#ssl-aloe-landing .sx-stage small{font-size:12.5px;font-weight:700;color:var(--gold)}
+#ssl-aloe-landing .sx-stage h3{font-size:24px;font-weight:900;margin-top:2px}
+#ssl-aloe-landing .sx-stage p{font-size:15px;color:var(--mut);margin-top:6px;line-height:1.6}
+#ssl-aloe-landing .sx-when{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+#ssl-aloe-landing .sx-when span{font-size:12.5px;background:var(--bg);border:1px solid var(--line);padding:3px 10px;border-radius:20px}
+
+/* ---------- قبل وبعد ---------- */
+#ssl-aloe-landing .sx-ba-grid{display:grid;gap:16px}
+#ssl-aloe-landing .sx-cmp{position:relative;aspect-ratio:4/5;max-height:560px;width:100%;margin-top:14px;border-radius:var(--r);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;box-shadow:0 0 0 1.5px var(--gold)}
+#ssl-aloe-landing .sx-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#ssl-aloe-landing .sx-cmp .sx-top-img{clip-path:inset(0 0 0 var(--p,50%))}
+#ssl-aloe-landing .sx-cmp .sx-bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:var(--gold2)}
+#ssl-aloe-landing .sx-cmp .sx-knob{position:absolute;top:50%;left:var(--p,50%);width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:var(--wine);border:2px solid var(--gold2);display:grid;place-items:center;color:var(--gold2);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#ssl-aloe-landing .sx-cmp .sx-tag{position:absolute;bottom:12px;font-family:var(--d);font-weight:700;font-size:16px;padding:3px 14px;border-radius:6px}
+#ssl-aloe-landing .sx-cmp .sx-tl{left:12px;background:var(--bg);color:var(--wine)}
+#ssl-aloe-landing .sx-cmp .sx-tr{right:12px;background:var(--wine);color:var(--gold2)}
+#ssl-aloe-landing .sx-cmp input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+#ssl-aloe-landing .sx-cmp:focus-within .sx-knob{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- الأصوات ---------- */
+#ssl-aloe-landing .sx-vc{flex:0 0 82%;scroll-snap-align:start;position:relative;background:var(--wine);color:var(--bg);border-radius:var(--r);padding:18px;overflow:hidden}
+#ssl-aloe-landing .sx-vc::after{content:"";position:absolute;inset:7px;border:1px solid rgba(217,188,127,.35);border-radius:13px;pointer-events:none}
+#ssl-aloe-landing .sx-who{display:flex;align-items:center;gap:10px}
+#ssl-aloe-landing .sx-av{width:42px;height:42px;flex:none;border-radius:50%;background:var(--gold2);color:var(--wine);display:grid;place-items:center;font-family:var(--d);font-weight:900;font-size:18px}
+#ssl-aloe-landing .sx-nm{font-weight:700;font-size:15.5px}
+#ssl-aloe-landing .sx-ct{font-size:13px;color:#E7D3BF}
+#ssl-aloe-landing .sx-pl{display:flex;align-items:center;gap:10px;margin-top:16px;position:relative;z-index:1}
+#ssl-aloe-landing .sx-play{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:var(--gold2);color:var(--wine);display:grid;place-items:center}
+#ssl-aloe-landing .sx-wave{flex:1;display:flex;align-items:center;gap:2px;height:36px}
+#ssl-aloe-landing .sx-wave i{flex:1;background:rgba(250,244,235,.32);border-radius:2px;transition:background .15s}
+#ssl-aloe-landing .sx-wave i.on{background:var(--gold2)}
+#ssl-aloe-landing .sx-dur{font-size:12.5px;font-variant-numeric:tabular-nums;color:#E7D3BF;min-width:34px;text-align:left}
+#ssl-aloe-landing .sx-quote{flex:0 0 82%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px}
+#ssl-aloe-landing .sx-quote blockquote{margin:6px 0 0;font-family:var(--d);font-weight:700;font-size:20px;color:var(--wine);line-height:1.55}
+#ssl-aloe-landing .sx-quote cite{display:block;font-style:normal;font-size:13px;color:var(--gold);margin-top:8px}
+
+/* ---------- المقارنة ---------- */
+#ssl-aloe-landing .sx-seg{display:grid;grid-template-columns:1fr 1fr;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-top:14px;max-width:560px}
+#ssl-aloe-landing .sx-seg button{border:0;background:none;border-radius:10px;min-height:44px;padding:6px;font-weight:700;font-size:14.5px;color:var(--mut);transition:background .2s,color .2s}
+#ssl-aloe-landing .sx-seg button[aria-selected=true]{background:var(--wine);color:var(--bg)}
+#ssl-aloe-landing .sx-ctab{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:10px;overflow:hidden;max-width:760px}
+#ssl-aloe-landing .sx-cr{display:grid;grid-template-columns:.9fr 1.15fr 1fr;align-items:stretch;border-top:1px solid var(--line);font-size:14.5px}
+#ssl-aloe-landing .sx-cr:first-child{border-top:0}
+#ssl-aloe-landing .sx-cr>div{padding:12px 10px;display:flex;align-items:center}
+#ssl-aloe-landing .sx-cr .k{font-weight:500}
+#ssl-aloe-landing .sx-cr .u{background:rgba(94,26,38,.06);color:var(--wine);font-weight:700;gap:6px}
+#ssl-aloe-landing .sx-cr .u::before{content:"✓";flex:none;width:18px;height:18px;border-radius:50%;background:var(--wine);color:var(--gold2);font-size:11px;display:grid;place-items:center}
+#ssl-aloe-landing .sx-cr .t{color:#8A776B}
+#ssl-aloe-landing .sx-cr.h{font-family:var(--d);font-weight:700;font-size:15.5px}
+#ssl-aloe-landing .sx-cr.h .u{background:var(--wine);color:var(--gold2)}
+#ssl-aloe-landing .sx-cr.h .u::before{display:none}
+
+/* ---------- أكملي خزانتكِ (منتجات المتجر) ---------- */
+#ssl-aloe-landing .sx-xs[hidden]{display:none}
+#ssl-aloe-landing .sx-chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:14px 0 2px}
+#ssl-aloe-landing .sx-chips::-webkit-scrollbar{display:none}
+#ssl-aloe-landing .sx-chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--mut);font-weight:500;font-size:14px;min-height:40px;padding:0 16px;border-radius:40px;white-space:nowrap}
+#ssl-aloe-landing .sx-chips button[aria-pressed=true]{background:var(--wine);border-color:var(--wine);color:var(--bg)}
+#ssl-aloe-landing .sx-pc{flex:0 0 46%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+#ssl-aloe-landing .sx-pc a.sx-pimg{display:block;aspect-ratio:1;background:var(--soft)}
+#ssl-aloe-landing .sx-pc a.sx-pimg img{width:100%;height:100%;object-fit:cover}
+#ssl-aloe-landing .sx-pc .sx-pb{padding:10px 12px 12px;display:flex;flex-direction:column;gap:6px;flex:1}
+#ssl-aloe-landing .sx-pc .sx-pn{font-weight:500;font-size:14px;line-height:1.45;color:var(--ink);text-decoration:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+#ssl-aloe-landing .sx-pc .sx-pp{font-family:var(--d);font-weight:900;font-size:17px;color:var(--wine);margin-top:auto}
+#ssl-aloe-landing .sx-pc button{border:1px solid var(--wine);background:transparent;color:var(--wine);font-weight:700;font-size:14px;min-height:42px;border-radius:10px;transition:background .2s,color .2s}
+#ssl-aloe-landing .sx-pc button:hover{background:var(--wine);color:var(--bg)}
+#ssl-aloe-landing .sx-pc button[disabled]{opacity:.6;cursor:default}
+#ssl-aloe-landing .sx-xs-foot{display:flex;justify-content:center;margin-top:14px}
+
+/* ---------- الأسئلة ---------- */
+#ssl-aloe-landing .sx-acc{margin-top:14px;border-top:1px solid var(--line);max-width:760px}
+#ssl-aloe-landing .sx-acc details{border-bottom:1px solid var(--line)}
+#ssl-aloe-landing .sx-acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 2px;min-height:52px;font-weight:700;color:var(--wine);cursor:pointer}
+#ssl-aloe-landing .sx-acc summary::-webkit-details-marker{display:none}
+#ssl-aloe-landing .sx-acc summary::after{content:"+";font-size:24px;line-height:1;color:var(--gold);transition:transform .2s}
+#ssl-aloe-landing .sx-acc details[open] summary::after{transform:rotate(45deg)}
+#ssl-aloe-landing .sx-acc p{color:var(--mut);font-size:15px;padding:0 2px 16px}
+
+/* ---------- الهدية والخاتمة ---------- */
+#ssl-aloe-landing .sx-gift{position:relative;margin-top:36px;background:var(--wine);color:var(--bg);text-align:center;padding:34px 20px;border-radius:var(--r);overflow:hidden}
+#ssl-aloe-landing .sx-gift::before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,188,127,.35);border-radius:12px;pointer-events:none}
+#ssl-aloe-landing .sx-gift h2{color:#F6EAD2;font-size:clamp(26px,4.6vw,40px);font-weight:900}
+#ssl-aloe-landing .sx-gift p{color:#E7D3BF;margin-top:6px}
+#ssl-aloe-landing .sx-gift .sx-btn{margin-top:18px;position:relative}
+#ssl-aloe-landing .sx-foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 0 6px;text-align:center}
+#ssl-aloe-landing .sx-foot img{height:54px;width:auto}
+#ssl-aloe-landing .sx-foot b{font-family:var(--d);font-weight:700;color:var(--gold);font-size:18px}
+
+/* ---------- الإشعار ---------- */
+#ssl-aloe-landing .sx-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,16px);z-index:99998;background:var(--ink);color:var(--bg);padding:11px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:92vw;display:flex;gap:12px;align-items:center}
+#ssl-aloe-landing .sx-toast.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#ssl-aloe-landing .sx-toast a{color:var(--gold2);font-weight:700;white-space:nowrap}
+
+/* ---------- آيباد (768+) ---------- */
+@media (min-width:768px){
+  #ssl-aloe-landing .sx-in{padding-inline:32px}
+  #ssl-aloe-landing .sx-snap{margin-inline:-32px;padding-inline:32px}
+  #ssl-aloe-landing .sx-sec{padding-top:56px}
+  #ssl-aloe-landing .sx-hero{grid-template-columns:1.05fr 1fr;align-items:center;gap:40px;padding-top:18px}
+  #ssl-aloe-landing .sx-hero .sx-media{order:2}
+  #ssl-aloe-landing .sx-copy{text-align:right}
+  #ssl-aloe-landing .sx-rate{justify-content:flex-start}
+  #ssl-aloe-landing .sx-copy .sx-lead{margin-inline:0}
+  #ssl-aloe-landing .sx-buyrow{align-items:flex-start}
+  #ssl-aloe-landing .sx-trust{justify-content:flex-start}
+  #ssl-aloe-landing .sx-arch{aspect-ratio:4/4.2}
+  #ssl-aloe-landing .sx-inst{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center;padding:34px}
+  #ssl-aloe-landing .sx-inst .sx-plan{margin-top:0}
+  #ssl-aloe-landing .sx-perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:18px 0 0}
+  #ssl-aloe-landing .sx-perk{padding:24px 18px}
+  #ssl-aloe-landing .sx-stage{grid-template-columns:300px 1fr;gap:28px;padding:16px 16px 16px 28px}
+  #ssl-aloe-landing .sx-stage h3{font-size:30px}
+  #ssl-aloe-landing .sx-ba-grid{grid-template-columns:1fr 1fr;align-items:center;gap:40px}
+  #ssl-aloe-landing .sx-cmp{margin-top:0}
+  #ssl-aloe-landing .sx-voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:18px 0 0}
+  #ssl-aloe-landing .sx-pcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:14px 0 0}
+  #ssl-aloe-landing .sx-gift{padding:52px 32px}
+  #ssl-aloe-landing .sx-tabs .sx-go{display:flex;margin-inline-start:auto;background:var(--gold2);color:var(--wine)!important;font-weight:700}
+}
+/* ---------- ديسكتوب (1100+) ---------- */
+@media (min-width:1100px){
+  #ssl-aloe-landing .sx-perks{grid-template-columns:repeat(6,minmax(0,1fr))}
+  #ssl-aloe-landing .sx-pcs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #ssl-aloe-landing .sx-hero{gap:64px}
+}
+@media (prefers-reduced-motion:reduce){
+  #ssl-aloe-landing *,#ssl-aloe-landing *::before,#ssl-aloe-landing *::after{transition:none!important;animation:none!important}
+}
+
+/* ---------- خارج القسم: خلفية الصفحة وشريط الطلب الأصلي ---------- */
+html{scroll-padding-top:64px}
+main{background-color:#FAF4EB}
+main > div.fixed.bottom-0{background:#FAF4EB!important;border-top:1px solid #B08D4C!important}
+main > div.fixed.bottom-0 button{background:#5E1A26!important;color:#FAF4EB!important;font-family:"SX Sans",system-ui,sans-serif!important}
