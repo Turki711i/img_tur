@@ -107,7 +107,7 @@
 
     '<div class="sx-in"><header class="sx-hero">' +
       '<div class="sx-media">' + KEY('#FAF4EB', '#5E1A26') +
-        '<div class="sx-arch"><video data-sx-video muted loop playsinline preload="auto" poster="' + A + 'video/aloe-box-poster.webp" aria-label="بوكس الألوفيرا المتكامل بقطعه السبع" disablepictureinpicture><source src="' + A + 'video/aloe-box-loop.mp4" type="video/mp4"></video></div></div>' +
+        '<div class="sx-arch"><video data-sx-video muted autoplay loop playsinline preload="auto" poster="' + A + 'video/aloe-box-poster.webp" src="' + A + 'video/aloe-box-loop.mp4" aria-label="بوكس الألوفيرا المتكامل بقطعه السبع" disablepictureinpicture></video></div></div>' +
       '<div class="sx-copy">' +
         '<p class="sx-eb">من خزانة السلطانة</p>' +
         '<h1>بوكس الألوفيرا المتكامل</h1>' +
@@ -249,6 +249,7 @@
       var saveData = navigator.connection && navigator.connection.saveData;
       v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
       if (reduce || saveData) { v.removeAttribute('autoplay'); v.preload = 'none'; return; }
+      if (v.readyState === 0) { try { v.load(); } catch (e) {} }
       function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(); else v.pause(); }); }, { threshold: 0.15 }).observe(v);

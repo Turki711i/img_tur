@@ -41,6 +41,7 @@
 #ssl-aloe-landing .sx-ghost{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border:1px solid var(--gold);border-radius:12px;color:var(--wine);font-weight:700;text-decoration:none;background:transparent}
 #ssl-aloe-landing .sx-snap{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:14px 18px 8px;margin-inline:-18px;overscroll-behavior-x:contain}
 #ssl-aloe-landing .sx-snap::-webkit-scrollbar{display:none}
+#ssl-aloe-landing .sx-voices{align-items:flex-start}
 
 /* ---------- الشريط العلوي والشعار ---------- */
 #ssl-aloe-landing .sx-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
