@@ -35,7 +35,10 @@
     try { var o = { event: ev }; for (var k in data) o[k] = data[k]; (window.dataLayer = window.dataLayer || []).push(o); } catch (e) {}
   }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function money(n) { var v = Number(n); if (!isFinite(v)) return ''; return (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, '') + ' ر.س'; }
+  function num(n) { var v = Number(n); if (!isFinite(v)) return ''; return (Math.round(v * 100) / 100).toFixed(2).replace(/\.00$/, ''); }
+  function money(n) { return num(n) + ' ر.س'; }
+  function moneyH(n) { return num(n) + '<span class="sx-cur">ر.س</span>'; }
+  function amt(p) { return p == null ? null : (p.amount != null ? Number(p.amount) : Number(p)); }
   function ic(d, w) { return '<svg viewBox="0 0 54 54" fill="none" stroke="' + G + '" stroke-width="' + (w || 1.8) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
   var STAR = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z"/></svg>';
   var KEY = function (bg, hole) { return '<svg class="sx-key" viewBox="0 0 40 54" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="' + bg + '" stroke="' + G + '" stroke-width="1.5"/><circle cx="20" cy="17" r="6.2" fill="' + hole + '"/><path d="M16.3 20 13.8 33.5h12.4L23.7 20Z" fill="' + hole + '"/></svg>'; };
@@ -111,7 +114,7 @@
         '<div class="sx-rate"><span class="sx-stars">' + stars + '</span><b>' + R.value + '</b><span>(' + R.count + ' تقييم)</span><small>' + esc(R.source) + '</small></div>' +
         '<p class="sx-lead">سبع قطع لعنايتكِ من الشعر حتى القدم، بخلاصة الألوفيرا ورائحة هادئة.</p>' +
         '<div class="sx-buyrow">' +
-          '<div class="sx-price" data-sx-price>' + money(CONFIG.price) + '<small>شامل الضريبة</small></div>' +
+          '<div class="sx-price"><span data-sx-price>' + num(CONFIG.price) + '</span><span class="sx-cur">ر.س</span><small>شامل الضريبة</small></div>' +
           '<div class="sx-inst-mini" data-sx-instmini hidden></div>' +
           '<a href="#" class="sx-btn" data-ssl-cta="hero">اطلبي البوكس الآن</a>' +
         '</div>' +
@@ -214,12 +217,12 @@
       if (pays.indexOf('tabby') !== -1 || CONFIG.installments.force) prov.push('تابي');
       if (pays.indexOf('tamara') !== -1 || CONFIG.installments.force) prov.push('تمارا');
       if (!prov.length) return;
-      var n = CONFIG.installments.count, part = money(price / n);
+      var n = CONFIG.installments.count, part = money(price / n), partH = moneyH(price / n);
       var when = ['اليوم', 'بعد شهر', 'بعد شهرين', 'بعد 3 أشهر'];
       var box = $('[data-sx-inst]');
       box.innerHTML = '<div><p class="sx-eb" style="color:#D9BC7F">ادفعي على راحتكِ</p><h2>قسّميها على ' + n + ' دفعات بدون فوائد</h2>' +
         '<p>ادفعي ' + part + ' اليوم، والباقي على ' + (n - 1) + ' أشهر.</p><div class="sx-prov">' + prov.map(function (p) { return '<span>' + p + '</span>'; }).join('') + '</div></div>' +
-        '<div><div class="sx-plan">' + when.slice(0, n).map(function (w, i) { return '<div><i>' + (i + 1) + '</i><b>' + part + '</b><small>' + w + '</small></div>'; }).join('') + '</div>' +
+        '<div><div class="sx-plan">' + when.slice(0, n).map(function (w, i) { return '<div><i>' + (i + 1) + '</i><b>' + partH + '</b><small>' + w + '</small></div>'; }).join('') + '</div>' +
         '<p class="sx-note">اختاري ' + prov.join(' أو ') + ' عند الدفع. الخطط النهائية حسب أهليتكِ وشروط مزوّد الخدمة.</p></div>';
       box.hidden = false;
       var mini = $('[data-sx-instmini]');
@@ -234,7 +237,7 @@
         salla.api.product.getDetails(CONFIG.productId).then(function (r) {
           var d = r && r.data, p = d && (d.sale_price && d.is_on_sale ? d.sale_price : d.price);
           var v = p && (p.amount != null ? p.amount : p);
-          if (v && isFinite(v)) { price = Number(v); var el = $('[data-sx-price]'); el.firstChild.nodeValue = money(price); }
+          if (v && isFinite(v)) { price = Number(v); $('[data-sx-price]').textContent = num(price); }
         }).catch(function () {}).then(renderInst);
       } else renderInst();
     } catch (e) { renderInst(); }
@@ -308,17 +311,17 @@
           '<button type="button" aria-pressed="false" data-g="all">الكل</button>';
         function card(p) {
           var img = (p.image && (p.image.url || p.image)) || (p.thumbnail) || '';
-          var pr = p.price && (p.price.amount != null ? p.price.amount : p.price);
-          var sale = p.is_on_sale && p.sale_price ? (p.sale_price.amount != null ? p.sale_price.amount : p.sale_price) : null;
+          var pr = amt(p.price);
+          var sale = p.is_on_sale && p.sale_price ? amt(p.sale_price) : null;
           return '<div class="sx-pc"><a class="sx-pimg" href="' + esc(p.url) + '" data-sx-xs="' + esc(p.id) + '"><img src="' + esc(img) + '" alt="' + esc(p.name) + '" loading="lazy"></a>' +
             '<div class="sx-pb"><a class="sx-pn" href="' + esc(p.url) + '" data-sx-xs="' + esc(p.id) + '">' + esc(p.name) + '</a>' +
-            '<div class="sx-pp">' + money(sale || pr) + '</div>' +
+            '<div class="sx-pp">' + moneyH(sale || pr) + '</div>' +
             '<button type="button" data-sx-add="' + esc(p.id) + '" data-sx-name="' + esc(p.name) + '">أضيفيها للسلة</button></div></div>';
         }
         function showG(key) {
           var pick = key === 'all' ? list : list.filter(function (p) { return p._g === key; });
           // الأرخص أولاً داخل "أكملي روتينكِ" لأنها إضافات سريعة مع البوكس
-          if (key === 'care') pick = pick.slice().sort(function (a, b) { return (a.price && a.price.amount || 0) - (b.price && b.price.amount || 0); });
+          if (key === 'care') pick = pick.slice().sort(function (a, b) { return (amt(a.price) || 0) - (amt(b.price) || 0); });
           grid.innerHTML = pick.slice(0, 10).map(card).join('');
           Array.prototype.forEach.call(chips.children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-g') === key); });
           grid.scrollLeft = 0;

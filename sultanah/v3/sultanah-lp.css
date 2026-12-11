@@ -45,9 +45,10 @@
 /* ---------- الشريط العلوي والشعار ---------- */
 #ssl-aloe-landing .sx-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
 #ssl-aloe-landing .sx-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-#ssl-aloe-landing .sx-logo img{height:46px;width:auto;object-fit:contain}
+#ssl-aloe-landing .sx-logo img{height:54px;width:auto;object-fit:contain}
+#ssl-aloe-landing .sx-cur{font-family:var(--s);font-weight:700;font-size:.8em;margin-inline-start:4px}
 #ssl-aloe-landing .sx-logo span{font-family:var(--d);font-weight:900;font-size:19px;color:var(--wine)}
-#ssl-aloe-landing .sx-shop{font-size:14px;font-weight:700;color:var(--wine);text-decoration:none;border-bottom:1px solid var(--gold);padding-bottom:2px;white-space:nowrap}
+#ssl-aloe-landing .sx-shop{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--wine);text-decoration:none;white-space:nowrap;background-image:linear-gradient(var(--gold),var(--gold));background-size:100% 1px;background-repeat:no-repeat;background-position:0 75%}
 
 /* ---------- التبويبات الثابتة ---------- */
 #ssl-aloe-landing .sx-tabs{position:sticky;top:0;z-index:40;background:var(--bg);border-block:1px solid var(--line)}
@@ -122,7 +123,7 @@
 
 /* ---------- قبل وبعد ---------- */
 #ssl-aloe-landing .sx-ba-grid{display:grid;gap:16px}
-#ssl-aloe-landing .sx-cmp{position:relative;aspect-ratio:4/5;max-height:560px;width:100%;margin-top:14px;border-radius:var(--r);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;box-shadow:0 0 0 1.5px var(--gold)}
+#ssl-aloe-landing .sx-cmp{position:relative;aspect-ratio:4/5;max-height:min(560px,62vh);width:100%;margin-top:14px;border-radius:var(--r);overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:ew-resize;box-shadow:0 0 0 1.5px var(--gold)}
 #ssl-aloe-landing .sx-cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
 #ssl-aloe-landing .sx-cmp .sx-top-img{clip-path:inset(0 0 0 var(--p,50%))}
 #ssl-aloe-landing .sx-cmp .sx-bar{position:absolute;top:0;bottom:0;left:var(--p,50%);width:2px;margin-left:-1px;background:var(--gold2)}
@@ -212,14 +213,14 @@
   #ssl-aloe-landing .sx-in{padding-inline:32px}
   #ssl-aloe-landing .sx-snap{margin-inline:-32px;padding-inline:32px}
   #ssl-aloe-landing .sx-sec{padding-top:56px}
-  #ssl-aloe-landing .sx-hero{grid-template-columns:1.05fr 1fr;align-items:center;gap:40px;padding-top:18px}
+  #ssl-aloe-landing .sx-hero{grid-template-columns:1fr 1.15fr;align-items:center;gap:36px;padding-top:18px}
   #ssl-aloe-landing .sx-hero .sx-media{order:2}
   #ssl-aloe-landing .sx-copy{text-align:right}
   #ssl-aloe-landing .sx-rate{justify-content:flex-start}
   #ssl-aloe-landing .sx-copy .sx-lead{margin-inline:0}
   #ssl-aloe-landing .sx-buyrow{align-items:flex-start}
   #ssl-aloe-landing .sx-trust{justify-content:flex-start}
-  #ssl-aloe-landing .sx-arch{aspect-ratio:4/4.2}
+  #ssl-aloe-landing .sx-arch{aspect-ratio:16/11}
   #ssl-aloe-landing .sx-inst{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center;padding:34px}
   #ssl-aloe-landing .sx-inst .sx-plan{margin-top:0}
   #ssl-aloe-landing .sx-perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:18px 0 0}
@@ -231,12 +232,14 @@
   #ssl-aloe-landing .sx-voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:18px 0 0}
   #ssl-aloe-landing .sx-pcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:14px 0 0}
   #ssl-aloe-landing .sx-gift{padding:52px 32px}
+  #ssl-aloe-landing .sx-pcs .sx-pc:nth-child(n+9){display:none}
   #ssl-aloe-landing .sx-tabs .sx-go{display:flex;margin-inline-start:auto;background:var(--gold2);color:var(--wine)!important;font-weight:700}
 }
 /* ---------- ديسكتوب (1100+) ---------- */
 @media (min-width:1100px){
   #ssl-aloe-landing .sx-perks{grid-template-columns:repeat(6,minmax(0,1fr))}
   #ssl-aloe-landing .sx-pcs{grid-template-columns:repeat(5,minmax(0,1fr))}
+  #ssl-aloe-landing .sx-pcs .sx-pc:nth-child(n+9){display:flex}
   #ssl-aloe-landing .sx-hero{gap:64px}
 }
 @media (prefers-reduced-motion:reduce){
