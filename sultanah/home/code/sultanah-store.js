@@ -71,7 +71,7 @@ function boxCategory(){
  const grid=list.querySelector('.s-products-list-wrapper'),ready=grid?.querySelector('#product-1721311367');
  if(!ready||grid.querySelector('#sultana-build-choice'))return;
  const card=document.createElement('article');card.id='sultana-build-choice';
- card.innerHTML='<a class="sultana-box-picture" href="/latest-products?for=gift-box"><img decoding="async" alt="بوكس أسرار السلطانة العنابي"></a><div class="sultana-box-copy"><h2>بوكس يشبهك</h2><p>خصم <bdi dir="ltr">10%</bdi> عند اختيار 4 منتجات فأكثر</p></div><a class="sultana-box-action" href="/latest-products?for=gift-box">اختاري المنتجات</a>';
+ card.innerHTML='<a class="sultana-box-picture" href="/#ssl-build"><img decoding="async" alt="بوكس أسرار السلطانة العنابي"></a><div class="sultana-box-copy"><h2>بوكس يشبهك</h2><p>خصم <bdi dir="ltr">10%</bdi> عند اختيار 4 منتجات فأكثر</p></div><a class="sultana-box-action" href="/#ssl-build">اختاري المنتجات</a>';
  card.querySelector('img').src=BOX_IMG;ready.after(card);
 }
 
@@ -244,7 +244,9 @@ function mount(){
  st.innerHTML=`<img alt="" data-s="img"><div class="st"><b data-s="name"></b><span data-s="sub"></span></div><button type="button" data-s="btn"></button>`;
  document.body.append(st);
  document.body.classList.add('ssl-on');
- wire(st);return true;
+ wire(st);
+ if(location.hash==='#ssl-build')setTimeout(()=>$('#ssl-build')?.scrollIntoView(),300);
+ return true;
 }
 
 function wire(st){
