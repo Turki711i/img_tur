@@ -18,7 +18,7 @@
     customers: 250,
     returns: 'الاسترجاع خلال 24 ساعة',
     installments: { count: 4, force: false }, // force: true لإظهار البنر قبل تفعيل تابي/تمارا (للمعاينة فقط)
-    assets: 'https://cdn.jsdelivr.net/gh/Turki711i/img_tur@bf2d56e842ee9f57fab6066eab909b497523d748/sultanah/'
+    assets: 'https://cdn.jsdelivr.net/gh/Turki711i/img_tur@12b3c4de01ceb5be33462dc2b3e3f554720dbdf3/sultanah/'
   };
   /* ===================================================== */
 
@@ -107,7 +107,7 @@
 
     '<div class="sx-in"><header class="sx-hero">' +
       '<div class="sx-media">' + KEY('#FAF4EB', '#5E1A26') +
-        '<div class="sx-arch"><img src="' + A + 'aloe/aloe-group.webp" alt="بوكس الألوفيرا المتكامل بقطعه السبع" fetchpriority="high"></div></div>' +
+        '<div class="sx-arch"><video data-sx-video muted loop playsinline preload="auto" poster="' + A + 'video/aloe-box-poster.webp" aria-label="بوكس الألوفيرا المتكامل بقطعه السبع" disablepictureinpicture><source src="' + A + 'video/aloe-box-loop.mp4" type="video/mp4"></video></div></div>' +
       '<div class="sx-copy">' +
         '<p class="sx-eb">من خزانة السلطانة</p>' +
         '<h1>بوكس الألوفيرا المتكامل</h1>' +
@@ -241,6 +241,20 @@
         }).catch(function () {}).then(renderInst);
       } else renderInst();
     } catch (e) { renderInst(); }
+
+    /* مقطع البوكس: يشتغل تلقائياً وبلا توقف، ويتوقف فقط وهو خارج الشاشة لتوفير البطارية */
+    (function () {
+      var v = $('[data-sx-video]'); if (!v) return;
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var saveData = navigator.connection && navigator.connection.saveData;
+      v.muted = true; v.defaultMuted = true; v.setAttribute('muted', '');
+      if (reduce || saveData) { v.removeAttribute('autoplay'); v.preload = 'none'; return; }
+      function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) play(); else v.pause(); }); }, { threshold: 0.15 }).observe(v);
+      } else play();
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) play(); });
+    })();
 
     /* القطع السبع */
     var pick = $('.sx-pick'), stage = $('.sx-stage');

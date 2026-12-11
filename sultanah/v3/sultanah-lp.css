@@ -45,7 +45,7 @@
 /* ---------- الشريط العلوي والشعار ---------- */
 #ssl-aloe-landing .sx-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px}
 #ssl-aloe-landing .sx-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
-#ssl-aloe-landing .sx-logo img{height:54px;width:auto;object-fit:contain}
+#ssl-aloe-landing .sx-logo img{height:54px;width:auto;object-fit:contain;filter:brightness(0) saturate(100%) invert(30%) sepia(33%) saturate(874%) hue-rotate(302deg) brightness(64%) contrast(114%)}
 #ssl-aloe-landing .sx-cur{font-family:var(--s);font-weight:700;font-size:.8em;margin-inline-start:4px}
 #ssl-aloe-landing .sx-logo span{font-family:var(--d);font-weight:900;font-size:19px;color:var(--wine)}
 #ssl-aloe-landing .sx-shop{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:var(--wine);text-decoration:none;white-space:nowrap;background-image:linear-gradient(var(--gold),var(--gold));background-size:100% 1px;background-repeat:no-repeat;background-position:0 75%}
@@ -60,8 +60,8 @@
 
 /* ---------- الواجهة ---------- */
 #ssl-aloe-landing .sx-hero{display:grid;gap:22px;padding-block:6px 10px}
-#ssl-aloe-landing .sx-arch{position:relative;aspect-ratio:16/10;border-radius:50% 50% 10px 10px/30% 30% 10px 10px;overflow:hidden;background:var(--soft);box-shadow:0 0 0 1.5px var(--gold),0 0 0 8px var(--bg),0 0 0 9.5px rgba(176,141,76,.5),0 28px 50px -30px rgba(94,26,38,.55)}
-#ssl-aloe-landing .sx-arch img{width:100%;height:100%;object-fit:cover;object-position:center 70%}
+#ssl-aloe-landing .sx-arch{position:relative;aspect-ratio:16/9;border-radius:50% 50% 10px 10px/30% 30% 10px 10px;overflow:hidden;background:var(--soft);box-shadow:0 0 0 1.5px var(--gold),0 0 0 8px var(--bg),0 0 0 9.5px rgba(176,141,76,.5),0 28px 50px -30px rgba(94,26,38,.55)}
+#ssl-aloe-landing .sx-arch img,#ssl-aloe-landing .sx-arch video{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block;background:var(--soft)}
 #ssl-aloe-landing .sx-key{display:block;width:32px;height:44px;margin:0 auto -16px;position:relative;z-index:2}
 #ssl-aloe-landing .sx-copy{text-align:center}
 #ssl-aloe-landing .sx-copy h1{font-size:clamp(32px,6.4vw,54px);font-weight:900;line-height:1.1}
@@ -135,19 +135,19 @@
 #ssl-aloe-landing .sx-cmp:focus-within .sx-knob{outline:2px solid var(--gold);outline-offset:3px}
 
 /* ---------- الأصوات ---------- */
-#ssl-aloe-landing .sx-vc{flex:0 0 82%;scroll-snap-align:start;position:relative;background:var(--wine);color:var(--bg);border-radius:var(--r);padding:18px;overflow:hidden}
+#ssl-aloe-landing .sx-vc{flex:0 0 min(74%,290px);scroll-snap-align:start;position:relative;background:var(--wine);color:var(--bg);border-radius:16px;padding:14px 14px 16px;overflow:hidden}
 #ssl-aloe-landing .sx-vc::after{content:"";position:absolute;inset:7px;border:1px solid rgba(217,188,127,.35);border-radius:13px;pointer-events:none}
 #ssl-aloe-landing .sx-who{display:flex;align-items:center;gap:10px}
-#ssl-aloe-landing .sx-av{width:42px;height:42px;flex:none;border-radius:50%;background:var(--gold2);color:var(--wine);display:grid;place-items:center;font-family:var(--d);font-weight:900;font-size:18px}
+#ssl-aloe-landing .sx-av{width:36px;height:36px;flex:none;border-radius:50%;background:var(--gold2);color:var(--wine);display:grid;place-items:center;font-family:var(--d);font-weight:900;font-size:16px}
 #ssl-aloe-landing .sx-nm{font-weight:700;font-size:15.5px}
 #ssl-aloe-landing .sx-ct{font-size:13px;color:#E7D3BF}
-#ssl-aloe-landing .sx-pl{display:flex;align-items:center;gap:10px;margin-top:16px;position:relative;z-index:1}
-#ssl-aloe-landing .sx-play{width:48px;height:48px;flex:none;border-radius:50%;border:0;background:var(--gold2);color:var(--wine);display:grid;place-items:center}
-#ssl-aloe-landing .sx-wave{flex:1;display:flex;align-items:center;gap:2px;height:36px}
+#ssl-aloe-landing .sx-pl{display:flex;align-items:center;gap:8px;margin-top:12px;position:relative;z-index:1}
+#ssl-aloe-landing .sx-play{width:44px;height:44px;flex:none;border-radius:50%;border:0;background:var(--gold2);color:var(--wine);display:grid;place-items:center}
+#ssl-aloe-landing .sx-wave{flex:1;display:flex;align-items:center;gap:2px;height:30px}
 #ssl-aloe-landing .sx-wave i{flex:1;background:rgba(250,244,235,.32);border-radius:2px;transition:background .15s}
 #ssl-aloe-landing .sx-wave i.on{background:var(--gold2)}
 #ssl-aloe-landing .sx-dur{font-size:12.5px;font-variant-numeric:tabular-nums;color:#E7D3BF;min-width:34px;text-align:left}
-#ssl-aloe-landing .sx-quote{flex:0 0 82%;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px}
+#ssl-aloe-landing .sx-quote{flex:0 0 min(80%,320px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px}
 #ssl-aloe-landing .sx-quote blockquote{margin:6px 0 0;font-family:var(--d);font-weight:700;font-size:20px;color:var(--wine);line-height:1.55}
 #ssl-aloe-landing .sx-quote cite{display:block;font-style:normal;font-size:13px;color:var(--gold);margin-top:8px}
 
@@ -200,7 +200,7 @@
 #ssl-aloe-landing .sx-gift p{color:#E7D3BF;margin-top:6px}
 #ssl-aloe-landing .sx-gift .sx-btn{margin-top:18px;position:relative}
 #ssl-aloe-landing .sx-foot{display:flex;flex-direction:column;align-items:center;gap:8px;padding:26px 0 6px;text-align:center}
-#ssl-aloe-landing .sx-foot img{height:54px;width:auto}
+#ssl-aloe-landing .sx-foot img{height:60px;width:auto;filter:brightness(0) saturate(100%) invert(30%) sepia(33%) saturate(874%) hue-rotate(302deg) brightness(64%) contrast(114%)}
 #ssl-aloe-landing .sx-foot b{font-family:var(--d);font-weight:700;color:var(--gold);font-size:18px}
 
 /* ---------- الإشعار ---------- */
@@ -220,7 +220,7 @@
   #ssl-aloe-landing .sx-copy .sx-lead{margin-inline:0}
   #ssl-aloe-landing .sx-buyrow{align-items:flex-start}
   #ssl-aloe-landing .sx-trust{justify-content:flex-start}
-  #ssl-aloe-landing .sx-arch{aspect-ratio:16/11}
+  #ssl-aloe-landing .sx-arch{aspect-ratio:16/10}
   #ssl-aloe-landing .sx-inst{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center;padding:34px}
   #ssl-aloe-landing .sx-inst .sx-plan{margin-top:0}
   #ssl-aloe-landing .sx-perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:18px 0 0}
@@ -229,7 +229,8 @@
   #ssl-aloe-landing .sx-stage h3{font-size:30px}
   #ssl-aloe-landing .sx-ba-grid{grid-template-columns:1fr 1fr;align-items:center;gap:40px}
   #ssl-aloe-landing .sx-cmp{margin-top:0}
-  #ssl-aloe-landing .sx-voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:18px 0 0}
+  #ssl-aloe-landing .sx-voices{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,290px));gap:14px;overflow:visible;margin:0;padding:18px 0 0;align-items:start}
+  #ssl-aloe-landing .sx-voices .sx-quote{grid-column:span 1}
   #ssl-aloe-landing .sx-pcs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;overflow:visible;margin:0;padding:14px 0 0}
   #ssl-aloe-landing .sx-gift{padding:52px 32px}
   #ssl-aloe-landing .sx-pcs .sx-pc:nth-child(n+9){display:none}
