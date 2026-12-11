@@ -135,7 +135,7 @@ body.index main{background:#FAF4EB}
 
 /* الواجهة */
 #ssl-home .hero{display:grid;gap:26px;padding-block:22px 6px}
-#ssl-home .arch{position:relative;aspect-ratio:16/10;border-radius:50% 50% 12px 12px/32% 32% 12px 12px;overflow:hidden;background:var(--soft);box-shadow:0 0 0 1.5px var(--gold),0 0 0 9px var(--bg),0 0 0 10.5px rgba(176,141,76,.5),0 34px 60px -34px rgba(94,26,38,.6)}
+#ssl-home .arch{display:block;position:relative;aspect-ratio:16/10;border-radius:50% 50% 12px 12px/32% 32% 12px 12px;overflow:hidden;background:var(--soft);box-shadow:0 0 0 1.5px var(--gold),0 0 0 9px var(--bg),0 0 0 10.5px rgba(176,141,76,.5),0 34px 60px -34px rgba(94,26,38,.6)}
 #ssl-home .arch video{width:100%;height:100%;object-fit:cover;object-position:center 60%;display:block}
 #ssl-home .key{display:block;width:34px;height:46px;margin:0 auto -17px;position:relative;z-index:2}
 #ssl-home .hcopy{text-align:center}
@@ -150,7 +150,7 @@ body.index main{background:#FAF4EB}
 #ssl-home .ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:16px}
 #ssl-home .ctas .btn{flex:1 1 220px;max-width:320px}
 #ssl-home .proof{margin-top:12px;font-size:14px;color:var(--mut)}#ssl-home .proof b{color:var(--wine)}
-@media(max-width:859px){#ssl-home .hero{gap:14px;padding-top:14px}#ssl-home .hcopy h1{margin-top:8px}#ssl-home .hcopy .lead{font-size:15px;margin-top:8px}#ssl-home .hprice{margin-top:10px}}
+@media(max-width:859px){#ssl-home .hero{gap:24px;padding-top:14px}#ssl-home .hcopy h1{margin-top:8px}#ssl-home .hcopy .lead{font-size:15px;margin-top:8px}#ssl-home .hprice{margin-top:10px}}
 @media(min-width:860px){#ssl-home .hero{grid-template-columns:1fr 1.2fr;align-items:center;gap:56px;padding-top:40px}#ssl-home .hmedia{order:2}#ssl-home .hcopy{text-align:right}#ssl-home .rate,#ssl-home .ctas{justify-content:flex-start}#ssl-home .hcopy .lead{margin-inline:0}}
 
 /* الضمانات */
