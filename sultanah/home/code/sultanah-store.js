@@ -94,13 +94,16 @@ const CFG={
  rating:{value:'4.94',count:239,source:'من تقييمات منتجنا على انستقرام'},
  customers:250,
  discount:0.10, minItems:4,
- /* المنتجات المشاركة في عرض بوكس يشبهك: لازم تطابق إعداد العرض في سلة */
- build:['937452114','969689008','1926637324','1987881713','1087357972','617445839','1186754387','1255277745','1438552493'],
+ /* بوكس يشبهك: القائمة الفعلية تُقرأ مباشرة من عرض سلة "كوّني بوكسك" (المنتج المرجعي أدناه مشارك فيه).
+    الترتيب هنا للعرض فقط، وأي منتج تضيفينه للعرض في سلة يظهر تلقائياً، وأي منتج تشيلينه يختفي */
+ offerAnchor:'937452114',
+ build:['1778889820','817136802','969689008','218208426','1926637324','356016705','774785293','937452114','533037471','1955651967','1919206801'],
  towels:{main:'444864063',more:['483156075','1987881713']},
  necks:['1955651967','533037471','1919206801'],
  cats:[['عناية الوجه','/-/c1816211837','p:937452114'],['عناية الجسم','/-/c1043222654','p:969689008'],['المناشف','/-/c835035158','p:444864063'],['بوكسات الهدايا','/-/c1084224371','f:home/cat-boxes.webp'],['الإكسسوارات','/-/c308548220','p:533037471'],['عناية السلطانة','/-/c617985393','p:1926637324']],
  voices:[['نوري التويجري','سلطانة تكلّمت عن تجربة','0:16','voices/voice-1.mp3',[86,58,25,53,95,46,48,68,63,47,25,81,86,55,91,49,74,67,62,67,53,25,55,66,53,43,47,38]],['نجلا','سلطانة خانها التعبير :)','0:08','voices/voice-2.mp3',[92,95,61,64,56,35,62,85,43,40,25,25,81,79,33,60,56,64,68,62,51,59,56,46,66,42,25,25]]],
- reviews:[['المتجر رائع. أشكر صاحبته على جودة المنتجات وروعة التغليف.','سارة الأحمد'],['جرّبت مقشّر الجسم بالفواكه. رائع جدًا ورائحته جميلة.','منيرة العتيبي'],['نتيجة غسول ومقشّر الجسم باللافندر ممتازة جدًا. أوصي به.','نورة السبيعي'],['فكرة عقد لؤلؤة السلطانة حلوة وجودته عالية. أضفت له أغنيتي المفضلة بتقنية NFC.','منى الحربي']]
+ /* تعليقات العميلات كما كتبنها في واتساب (بإذنهن) */
+ reviews:[['المتجر يجننن مرره اشكر صاحبته ع جوده المنتجات والتغليف يفتح النفس صراحه','Reem'],['جربت مقشر الجسم بالفواكه خيااال وريحته تجننن مرره حبيته','ام فيصل'],['نتيجه غسول ومقشر الجسم باللافندر ممتااازه انصح فيه وبقوه','ن. م'],['يابنااااات البوكس رهيب يكفي منظره بدوره المياه فخمممم','Mona_99']]
 };
 /* بيانات احتياطية تظهر فوراً، وتتحدّث من سلة (السعر/التوفر/الصورة) */
 const IMG='https://cdn.files.salla.network/';
@@ -115,11 +118,11 @@ const P={
  '937452114':['لمسة السلطانة | فرشاة مساج الوجه',21.85,'other/1111862334/19c6d942-f04f-4fab-823e-953a8debf77b'],
  '969689008':['مجموعة دلع السلطانة | زبدة الجسم الفاخرة',124.2,'other/1111862334/574a2345-ef04-4df2-8a9b-d81faa7eb389'],
  '1926637324':['سكر السلطانة',34.5,'other/1111862334/a577d178-80a2-4862-83e7-9a56cff4ce53'],
- '1087357972':['فرشاة تقشير وتدليك',18.4,'other/1111862334/785089e0-3f65-4d0c-94f9-039118ac3992'],
- '617445839':['لوفا زهرة السلطانة',12.65,'other/1111862334/fd36e772-6702-4b2c-b346-14f69fbea429'],
- '1186754387':['لوفا حمام السلطانة المغربي',12.65,'other/1111862334/b3d204af-2719-4f76-b370-9c99fd73b493'],
- '1255277745':['لوفا للوجه والجسم حريرية',18.4,'other/1111862334/9fda3da8-58dc-46c4-86e0-7afdcebf4b02'],
- '1438552493':['لوفا للجسم بنقشة الفهد',18.4,'other/1111862334/1942e2e8-f606-4e2b-8bad-c9def25d901a']
+ '1778889820':['دلع السلطانة | مقشّر الجسم بالفواكه',55.2,'other/1111862334/d5e4421a-9b11-4bf3-9bc9-12cf0f15960b'],
+ '817136802':['لافندر | غسول ومقشّر الجسم',29.9,'other/1111862334/35a27927-4006-4007-822d-88f3576df1f2'],
+ '218208426':['مجموعة مارشميلو',42.55,'other/1111862334/ea6fd028-28d3-4f46-88a9-8ec88afb78e0'],
+ '356016705':['رينبو السلطانة زبدة الجسم المخفوقة',33.35,'other/1111862334/1f65ff67-bbfb-453b-81c8-530658ce1f34'],
+ '774785293':['فروتي السلطانة | مقشّر المارشميلو بالبرتقال والجزر',20.7,'other/1111862334/cbe68bbf-0278-4811-9a2c-c50308abbe49']
 };
 const DB={};for(const id in P){const [name,price,img]=P[id];DB[id]={id,name,price,img:IMG+img+'-standard.webp',url:'/-/p'+id,ok:true}}
 
@@ -143,8 +146,11 @@ async function addItem(id){
 const ic=d=>`<svg viewBox="0 0 54 54" fill="none" stroke="#B08D4C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const TRUST=[['<path d="M5 14h28v24H5z"/><path d="M33 22h9l7 8v8H33z"/><circle cx="14" cy="40" r="4.5"/><circle cx="40" cy="40" r="4.5"/>','شحن أرامكس','لجميع مناطق المملكة'],['<path d="M14 20h22a10 10 0 0 1 0 20H18"/><path d="M20 12l-8 8 8 8"/>','الاسترجاع خلال 24 ساعة','من الاستلام'],['<rect x="6" y="12" width="42" height="30" rx="4"/><path d="M6 21h42M13 33h10"/>','دفع آمن','مدى · Apple Pay · STC Pay'],['<path d="M8 12h38v24H22l-10 8v-8H8z"/><path d="M17 22h20M17 28h12"/>','واتساب','نساعدكِ في اختيار الهدية']];
 const box=DB[CFG.box.id];
+let N=CFG.minItems,DISC=CFG.discount,POOL=CFG.build.filter(id=>DB[id]);
+const nS=()=>`<span data-n>${N}</span>`,dS=()=>`<span data-d>${Math.round(DISC*100)}</span>`;
+const card=id=>`<button class="bp" type="button" aria-pressed="false" data-id="${id}"><span class="ck">✓</span><img src="${DB[id].img}" data-img="${id}" alt="" loading="lazy"><span class="t"><span class="n">${esc(DB[id].name)}</span><span class="p" data-price="${id}">${M(DB[id].price)}</span><span class="a">أضيفيها للبوكس</span></span></button>`;
 function tpl(){return `
-<div class="ann">بوكس يشبهك: اختاري <b>${CFG.minItems} منتجات أو أكثر</b> وخصم <b>${CFG.discount*100}%</b> يُطبّق تلقائياً<a href="#ssl-build">اختاري الآن</a></div>
+<div class="ann">بوكس يشبهك: اختاري <b>${nS()} منتجات أو أكثر</b> وخصم <b>${dS()}%</b> يُطبّق تلقائياً<a href="#ssl-build">اختاري الآن</a></div>
 <section class="in hero" aria-label="بوكس الألوفيرا المتكامل">
  <div class="hmedia">
   <svg class="key" viewBox="0 0 40 54" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FAF4EB" stroke="#B08D4C" stroke-width="1.5"/><circle cx="20" cy="17" r="6.2" fill="#5E1A26"/><path d="M16.3 20 13.8 33.5h12.4L23.7 20Z" fill="#5E1A26"/></svg>
@@ -183,10 +189,10 @@ function tpl(){return `
 
 <section class="in sec" id="ssl-build" aria-labelledby="ssl-build-h">
  <p class="eb">بوكس يشبهك</p>
- <h2 class="h2" id="ssl-build-h">اختاري ${CFG.minItems} قطع، وخصم ${CFG.discount*100}% عليها</h2>
- <div class="how"><span>اختاري ${CFG.minItems} قطع أو أكثر</span><i>←</i><span>نغلّفها في البوكس العنابي</span><i>←</i><span>الخصم يُطبّق تلقائياً في السلة</span></div>
+ <h2 class="h2" id="ssl-build-h">اختاري ${nS()} قطع، وخصم ${dS()}% عليها</h2>
+ <div class="how"><span>اختاري ${nS()} قطع أو أكثر</span><i>←</i><span>نغلّفها في البوكس العنابي</span><i>←</i><span>الخصم يُطبّق تلقائياً في السلة</span></div>
  <div class="build">
-  <div class="bgrid">${CFG.build.map(id=>`<button class="bp" type="button" aria-pressed="false" data-id="${id}"><span class="ck">✓</span><img src="${DB[id].img}" data-img="${id}" alt="" loading="lazy"><span class="t"><span class="n">${esc(DB[id].name)}</span><span class="p" data-price="${id}">${M(DB[id].price)}</span><span class="a">أضيفيها للبوكس</span></span></button>`).join('')}</div>
+  <div class="bgrid">${POOL.map(card).join('')}</div>
   <div class="sumw"><div class="sum" aria-live="polite">
    <div class="gb"><img src="${A('home/giftbox.webp')}" alt="بوكس أسرار السلطانة العنابي" width="403" height="278" loading="lazy"></div>
    <div class="bd">
@@ -195,7 +201,7 @@ function tpl(){return `
     <div class="slots" data-r="slots"></div>
     <div class="tot" data-r="tot" hidden>
      <div><span>المجموع</span><span data-r="sub"></span></div>
-     <div class="dc"><span>خصم بوكس يشبهك ${CFG.discount*100}%</span><span data-r="dis"></span></div>
+     <div class="dc"><span>خصم بوكس يشبهك ${dS()}%</span><span data-r="dis"></span></div>
      <div class="fn"><span>الإجمالي</span><span data-r="fin"></span></div>
     </div>
     <button class="btn" type="button" data-r="add" disabled></button>
@@ -255,14 +261,14 @@ function wire(st){
  });
 
  /* بوكس يشبهك */
- const picked=[],R=k=>$(`[data-r="${k}"]`,root),grid=$('.bgrid',root),addB=R('add'),N=CFG.minItems;
+ const picked=[],R=k=>$(`[data-r="${k}"]`,root),grid=$('.bgrid',root),addB=R('add');
  const left=n=>`${N-n} ${N-n===1?'قطعة':'قطع'}`;
  const sum=()=>picked.reduce((a,id)=>a+DB[id].price,0);
  function draw(){
-  const n=picked.length,show=picked.slice(-4),s=sum(),dis=n>=N?s*CFG.discount:0;
+  const n=picked.length,show=picked.slice(-4),s=sum(),dis=n>=N?s*DISC:0;
   R('slots').innerHTML=[0,1,2,3].map(k=>show[k]==null?'<div class="slot">+</div>':`<div class="slot"><img src="${DB[show[k]].img}" alt="${esc(DB[show[k]].name)}"></div>`).join('')+(n>4?`<div class="more4">+${n-4} قطع إضافية في البوكس</div>`:'');
   R('count').textContent=`${n} / ${N}`;R('bar').style.width=Math.min(100,n/N*100)+'%';
-  R('txt').textContent=n>=N?`تفعّل خصم ${CFG.discount*100}% ✓`:n?`باقي ${left(n)} على الخصم`:`اختاري ${N} قطع`;
+  R('txt').textContent=n>=N?`تفعّل خصم ${DISC*100}% ✓`:n?`باقي ${left(n)} على الخصم`:`اختاري ${N} قطع`;
   R('tot').hidden=!n;R('sub').innerHTML=M(s);
   R('dis').innerHTML=n>=N?'−'+M(dis):`<span style="color:#6B5A50;font-weight:400">بعد ${N} قطع</span>`;
   R('fin').innerHTML=M(s-dis)+(n>=N?` <s>${f2(s)}</s>`:'');
@@ -282,7 +288,7 @@ function wire(st){
   if(ok===ids.length){picked.length=0;draw();location.href=(salla.url?.get?.('cart'))||'/cart'}
   else toast(`أُضيفت ${ok} من ${ids.length}. أكملي الباقي من صفحة المنتج.`,'error');
  });
- root._draw=draw;
+ root._draw=draw;root._picked=picked;
 
  /* الشريط الثابت */
  const S=k=>$(`[data-s="${k}"]`,st),sBtn=S('btn'),desk=matchMedia('(min-width:860px)');let heroOut=false,inBuild=false;
@@ -290,7 +296,7 @@ function wire(st){
   const n=picked.length,b=inBuild||n>0;
   S('img').src=n?DB[picked[n-1]].img:b?A('home/giftbox.webp'):DB[box.id].img;
   S('name').textContent=b?'بوكس يشبهك':box.name;
-  S('sub').innerHTML=b?(n>=N?`خصم ${CFG.discount*100}% مفعّل · `+M(sum()*(1-CFG.discount)):`باقي ${left(n)} على الخصم`):M(DB[box.id].price);
+  S('sub').innerHTML=b?(n>=N?`خصم ${DISC*100}% مفعّل · `+M(sum()*(1-DISC)):`باقي ${left(n)} على الخصم`):M(DB[box.id].price);
   const mode=!b?'box':n>=N?'add':inBuild?'wait':'go';
   sBtn.textContent={box:'أضيفي للسلة',add:'أضيفي للسلة',wait:`${n} / ${N}`,go:'أكملي البوكس'}[mode];sBtn.dataset.mode=mode;sBtn.disabled=mode==='wait';
   const on=heroOut&&!(inBuild&&desk.matches);st.classList.toggle('on',on);st.setAttribute('aria-hidden',String(!on));
@@ -331,6 +337,7 @@ async function refresh(){
    if(p.url)d.url=p.url;if(p.has_options)d.opts=true;
   }
   if(!root)return;
+  await offer();
   $$('[data-price]',root).forEach(el=>{const d=DB[el.dataset.price];const sm=el.querySelector('small');el.innerHTML=M(d.price)+(sm?sm.outerHTML:'')});
   $$('img[data-img]',root).forEach(im=>{const d=DB[im.dataset.img];if(d&&im.src!==d.img)im.src=d.img});
   $$('.bp',root).forEach(b=>{b.disabled=!DB[b.dataset.id].ok});
@@ -338,6 +345,20 @@ async function refresh(){
   if(!DB[CFG.towels.main].ok){const t=$('[data-add]',root);if(t)t.textContent='نفدت الكمية'}
   root._draw?.();
  }catch(e){console.warn('[ssl] refresh',e)}
+}
+
+/* عرض كوّني بوكسك من سلة: يحدد المنتجات المشاركة والحد الأدنى ونسبة الخصم */
+async function offer(){
+ let o=null;
+ try{const r=await salla.api.product.offers(CFG.offerAnchor);o=(r?.data||[]).find(x=>x.status!=='inactive'&&x.offer_type==='percentage'&&x.buy?.products?.length)}catch(e){console.warn('[ssl] offer',e);return}
+ if(!o){$('#ssl-build',root)?.remove();$('.ann',root)?.remove();root._noBuild=true;root._draw?.();return}
+ N=+o.buy.min_items||N;DISC=(+o.get?.discount_amount||DISC*100)/100;
+ const live=o.buy.products.map(p=>{const id=String(p.id);
+  const d=DB[id]||(DB[id]={id,url:'/-/p'+id});d.name=p.name;d.price=+(p.sale_price?.amount||p.price?.amount)||d.price;d.ok=p.is_available!==false;
+  if(p.thumbnail)d.img=p.thumbnail.replace(/-thumbnail\.(\w+)$/,'-standard.$1');if(p.url)d.url=p.url;return id});
+ const next=[...CFG.build.filter(id=>live.includes(id)),...live.filter(id=>!CFG.build.includes(id))];
+ if(next.join()!==POOL.join()){POOL=next;const g=$('.bgrid',root);const keep=root._picked;for(let i=keep.length-1;i>=0;i--)if(!POOL.includes(keep[i]))keep.splice(i,1);g.innerHTML=POOL.map(card).join('')}
+ $$('[data-n]',root).forEach(e=>e.textContent=N);$$('[data-d]',root).forEach(e=>e.textContent=Math.round(DISC*100));
 }
 
 /* ===== التشغيل ===== */
