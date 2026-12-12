@@ -99,11 +99,11 @@ html[data-sultana-box-category] main salla-products-list[source-value='108422437
 @font-face{font-family:SSLS;src:url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@cd0d4e3e6bbee77ada73b3f6cf6ecc8862cbcb7d/sultanah/fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 
 /* أول ما تفتح الصفحة: تظهر واجهة السلطانة فوراً من CSS (قبل ما يشتغل الـ JS)،
-   والبلوكات القديمة مخفية. لو تعطّل الـ JS لأي سبب، ترجع البلوكات القديمة بعد 10 ثوانٍ */
-body.index:not(.ssl-on) main>section.s-block{max-height:0;overflow:hidden;visibility:hidden;animation:sslReveal 0s 10s forwards}
+   والبلوكات القديمة مخفية. لو تعطّل الـ JS لأي سبب، ترجع البلوكات القديمة بعد 12 ثانية */
+body.index:not(.ssl-on) main>section.s-block{max-height:0;overflow:hidden;visibility:hidden;padding-top:0;padding-bottom:0;border:0;animation:sslReveal 0s 12s forwards}
 @keyframes sslReveal{to{max-height:200000px;overflow:visible;visibility:visible}}
-body.index:not(.ssl-on) main::before{content:"";display:block;box-sizing:border-box;width:calc(100% - 36px);max-width:620px;margin:0 auto;aspect-ratio:16/10;border-radius:50% 50% 12px 12px/32% 32% 12px 12px;background:#F3EADD url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@cd0d4e3e6bbee77ada73b3f6cf6ecc8862cbcb7d/sultanah/video/aloe-box-poster.webp) center 60%/cover;box-shadow:0 0 0 1.5px #B08D4C,0 0 0 9px #FAF4EB,0 0 0 10.5px rgba(176,141,76,.5);border-top:0;animation:sslSkel 0s 10s forwards;position:relative;top:calc(var(--ssl-ann,56px) + 40px)}
-body.index:not(.ssl-on) main::after{content:"بوكس الألوفيرا المتكامل";display:block;text-align:center;font:900 clamp(36px,7.2vw,60px)/1.1 SSLD,serif;color:#5E1A26;padding:calc(var(--ssl-ann,56px) + 92px) 18px 60vh;animation:sslSkel 0s 10s forwards}
+body.index:not(.ssl-on) main::before{content:"";display:block;box-sizing:border-box;width:calc(100% - 36px);max-width:620px;margin:0 auto;aspect-ratio:16/10;border-radius:50% 50% 12px 12px/32% 32% 12px 12px;background:#F3EADD url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@cd0d4e3e6bbee77ada73b3f6cf6ecc8862cbcb7d/sultanah/video/aloe-box-poster.webp) center 60%/cover;box-shadow:0 0 0 1.5px #B08D4C,0 0 0 9px #FAF4EB,0 0 0 10.5px rgba(176,141,76,.5);border-top:0;animation:sslSkel 0s 12s forwards;position:relative;top:calc(var(--ssl-ann,56px) + 40px)}
+body.index:not(.ssl-on) main::after{content:"بوكس الألوفيرا المتكامل";display:block;text-align:center;font:900 clamp(36px,7.2vw,60px)/1.1 SSLD,serif;color:#5E1A26;padding:calc(var(--ssl-ann,56px) + 92px) 18px 60vh;animation:sslSkel 0s 12s forwards}
 body.index:not(.ssl-on) main{background:linear-gradient(#5E1A26,#5E1A26) top/100% var(--ssl-ann,56px) no-repeat,#FAF4EB}
 @keyframes sslSkel{to{visibility:hidden;max-height:0;padding:0;aspect-ratio:auto;height:0;margin:0;top:0}}
 @media(min-width:700px){body.index{--ssl-ann:37px}}

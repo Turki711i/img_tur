@@ -233,7 +233,7 @@ function tpl(){return `
   <form novalidate>
    <h3>قيّمي تجربتكِ</h3>
    <p class="sub">رأيكِ يوصلنا مباشرة على واتساب، ويساعد السلطانات يختارون.</p>
-   <div class="rstars" role="radiogroup" aria-label="التقييم من 5">${[5,4,3,2,1].map(n=>`<button type="button" role="radio" aria-checked="false" aria-label="${n} من 5" data-n="${n}">${STAR}</button>`).join('')}</div>
+   <div class="rstars" role="radiogroup" aria-label="التقييم من 5">${[5,4,3,2,1].map(n=>`<button type="button" role="radio" aria-checked="false" aria-label="${n} من 5" data-star="${n}">${STAR}</button>`).join('')}</div>
    <div class="rstars-lbl" aria-live="polite"></div>
    <input name="nm" maxlength="40" autocomplete="name" placeholder="اسمكِ (اختياري)">
    <textarea name="tx" maxlength="500" placeholder="اكتبي رأيكِ في المنتج أو تجربتكِ مع المتجر"></textarea>
@@ -352,8 +352,8 @@ function rating(){
  const box=$('#ssl-rate',root);if(!box)return;const f=$('form',box),stars=$$('.rstars button',box),lbl=$('.rstars-lbl',box),err=$('.err',box);
  const words={1:'ما عجبني',2:'مقبول',3:'جيد',4:'جميل',5:'رهيب'};let val=0;
  /* ترتيب النجوم 5..1 من اليسار، فتمتلئ من اليمين مثل القراءة العربية */
- const paint=n=>stars.forEach(b=>{const k=+b.dataset.n;b.classList.toggle('on',k<=n);b.setAttribute('aria-checked',String(k===val))});
- stars.forEach(b=>{b.addEventListener('click',()=>{val=+b.dataset.n;paint(val);lbl.textContent=words[val];err.textContent=''});b.addEventListener('mouseenter',()=>paint(+b.dataset.n));b.addEventListener('mouseleave',()=>paint(val))});
+ const paint=n=>stars.forEach(b=>{const k=+b.dataset.star;b.classList.toggle('on',k<=n);b.setAttribute('aria-checked',String(k===val))});
+ stars.forEach(b=>{b.addEventListener('click',()=>{val=+b.dataset.star;paint(val);lbl.textContent=words[val];err.textContent=''});b.addEventListener('mouseenter',()=>paint(+b.dataset.star));b.addEventListener('mouseleave',()=>paint(val))});
  f.addEventListener('submit',e=>{
   e.preventDefault();
   if(!val){err.textContent='اختاري عدد النجوم أول';return}
