@@ -95,18 +95,22 @@ html[data-sultana-box-category] main salla-products-list[source-value='108422437
 
 /* ---------- 2) HOME (#ssl-home) ---------- */
 @font-face{font-family:SSLD;src:url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@cd0d4e3e6bbee77ada73b3f6cf6ecc8862cbcb7d/sultanah/fonts/thmanyahserifdisplay-Black.woff2) format("woff2");font-weight:900;font-display:swap}
-@font-face{font-family:SSLD;src:url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@cd0d4e3e6bbee77ada73b3f6cf6ecc8862cbcb7d/sultanah/fonts/thmanyahserifdisplay-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:SSLS;src:url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@cd0d4e3e6bbee77ada73b3f6cf6ecc8862cbcb7d/sultanah/fonts/thmanyahsans-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:SSLS;src:url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@cd0d4e3e6bbee77ada73b3f6cf6ecc8862cbcb7d/sultanah/fonts/thmanyahsans-Medium.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:SSLS;src:url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@cd0d4e3e6bbee77ada73b3f6cf6ecc8862cbcb7d/sultanah/fonts/thmanyahsans-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
 
-/* إخفاء بلوكات الرئيسية القديمة. لو تعطّل الـ JS لأي سبب ترجع تظهر بعد 4 ثوانٍ */
-body.index main>section.s-block{visibility:hidden;animation:sslReveal 0s 4s forwards}
-@keyframes sslReveal{to{visibility:visible}}
+/* أول ما تفتح الصفحة: تظهر واجهة السلطانة فوراً من CSS (قبل ما يشتغل الـ JS)،
+   والبلوكات القديمة مخفية. لو تعطّل الـ JS لأي سبب، ترجع البلوكات القديمة بعد 10 ثوانٍ */
+body.index:not(.ssl-on) main>section.s-block{max-height:0;overflow:hidden;visibility:hidden;animation:sslReveal 0s 10s forwards}
+@keyframes sslReveal{to{max-height:200000px;overflow:visible;visibility:visible}}
+body.index:not(.ssl-on) main::before{content:"";display:block;box-sizing:border-box;width:calc(100% - 36px);max-width:620px;margin:0 auto;aspect-ratio:16/10;border-radius:50% 50% 12px 12px/32% 32% 12px 12px;background:#F3EADD url(https://cdn.jsdelivr.net/gh/Turki711i/img_tur@cd0d4e3e6bbee77ada73b3f6cf6ecc8862cbcb7d/sultanah/video/aloe-box-poster.webp) center 60%/cover;box-shadow:0 0 0 1.5px #B08D4C,0 0 0 9px #FAF4EB,0 0 0 10.5px rgba(176,141,76,.5);border-top:0;animation:sslSkel 0s 10s forwards;position:relative;top:calc(var(--ssl-ann,56px) + 40px)}
+body.index:not(.ssl-on) main::after{content:"بوكس الألوفيرا المتكامل";display:block;text-align:center;font:900 clamp(36px,7.2vw,60px)/1.1 SSLD,serif;color:#5E1A26;padding:calc(var(--ssl-ann,56px) + 92px) 18px 60vh;animation:sslSkel 0s 10s forwards}
+body.index:not(.ssl-on) main{background:linear-gradient(#5E1A26,#5E1A26) top/100% var(--ssl-ann,56px) no-repeat,#FAF4EB}
+@keyframes sslSkel{to{visibility:hidden;max-height:0;padding:0;aspect-ratio:auto;height:0;margin:0;top:0}}
+@media(min-width:700px){body.index{--ssl-ann:37px}}
 body.index.ssl-on main>section.s-block{display:none!important}
 body.index main{background:#FAF4EB}
 
-#ssl-home{--bg:#FAF4EB;--card:#fff;--wine:#5E1A26;--wine2:#46121C;--gold:#B08D4C;--gold2:#D9BC7F;--ink:#2B1A1C;--mut:#6B5A50;--line:#E8DCC8;--soft:#F3EADD;--d:SSLD,serif;--s:SSLS,"ثمانيه",system-ui,sans-serif;--max:1180px;
+#ssl-home{--bg:#FAF4EB;--card:#fff;--wine:#5E1A26;--wine2:#46121C;--gold:#B08D4C;--gold2:#D9BC7F;--ink:#2B1A1C;--mut:#6B5A50;--line:#E8DCC8;--soft:#F3EADD;--d:SSLD,serif;--s:"ثمانيه",SSLS,system-ui,sans-serif;--max:1180px;
  background:var(--bg);color:var(--ink);font:400 16px/1.65 var(--s);direction:rtl;text-align:right;overflow-x:clip;-webkit-font-smoothing:antialiased}
 #ssl-home *{box-sizing:border-box;min-width:0}
 #ssl-home h1,#ssl-home h2,#ssl-home h3{font-family:var(--d);color:var(--wine);margin:0;line-height:1.15;text-wrap:balance;letter-spacing:0}
@@ -119,7 +123,7 @@ body.index main{background:#FAF4EB}
 #ssl-home .h2{font-size:clamp(26px,4.2vw,40px);font-weight:900;margin-top:2px}
 #ssl-home .lead{color:var(--mut);margin-top:6px;max-width:58ch}
 #ssl-home .sec{padding-block:44px 4px}
-#ssl-home .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:14px;background:var(--wine);color:var(--bg);font-weight:700;font-size:16.5px;border:0;box-shadow:inset 0 0 0 1px rgba(217,188,127,.45),0 12px 26px -16px rgba(94,26,38,.8);transition:background .2s,transform .2s}
+#ssl-home .btn{font-family:SSLS,"ثمانيه",sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 28px;border-radius:14px;background:var(--wine);color:var(--bg);font-weight:700;font-size:16.5px;border:0;box-shadow:inset 0 0 0 1px rgba(217,188,127,.45),0 12px 26px -16px rgba(94,26,38,.8);transition:background .2s,transform .2s}
 #ssl-home .btn:hover{background:var(--wine2)}#ssl-home .btn:active{transform:scale(.98)}
 #ssl-home .btn.gold{background:var(--gold2);color:var(--wine);box-shadow:none}
 #ssl-home .btn[disabled]{background:#CDBFAE;box-shadow:none;cursor:not-allowed}
@@ -187,7 +191,7 @@ body.index main{background:#FAF4EB}
 #ssl-home .mini{display:flex;gap:10px;align-items:center;background:rgba(250,244,235,.07);border:1px solid rgba(217,188,127,.3);border-radius:14px;padding:8px;color:var(--bg)}
 #ssl-home .mini img{width:58px;height:58px;border-radius:10px;object-fit:cover;flex:none}
 #ssl-home .mini b{display:block;font-size:13.5px;line-height:1.35;font-weight:500}
-#ssl-home .mini span{font-family:var(--d);font-weight:700;color:var(--gold2);font-size:15px}
+#ssl-home .mini span{font-family:var(--d);font-weight:900;color:var(--gold2);font-size:15px}
 #ssl-home .tw::after{content:"";position:absolute;width:420px;height:560px;left:-160px;bottom:-330px;border:1.5px solid rgba(217,188,127,.2);border-radius:210px 210px 0 0;z-index:-1}
 @media(min-width:860px){#ssl-home .tw{margin-inline:auto;max-width:calc(var(--max) - 64px);border-radius:22px}#ssl-home .tw .in{grid-template-columns:1fr 1fr;align-items:center;gap:56px;padding:56px}#ssl-home .twimg{order:2}}
 
@@ -240,7 +244,7 @@ body.index main{background:#FAF4EB}
 #ssl-home .neck .ph{aspect-ratio:3/4;border-radius:50% 50% 10px 10px/30% 30% 10px 10px;overflow:hidden;background:var(--card);box-shadow:0 0 0 1px var(--gold)}
 #ssl-home .neck .ph img{width:100%;height:100%;object-fit:cover}
 #ssl-home .neck b{display:block;font-size:13.5px;font-weight:500;margin-top:8px;line-height:1.35}
-#ssl-home .neck span{font-family:var(--d);font-weight:700;color:var(--wine)}
+#ssl-home .neck span{font-family:var(--d);font-weight:900;color:var(--wine)}
 #ssl-home .tap{display:flex;align-items:center;gap:12px;margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
 #ssl-home .tap .w{position:relative;width:48px;height:48px;flex:none;display:grid;place-items:center;color:var(--wine)}
 #ssl-home .tap .w::before,#ssl-home .tap .w::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--gold);animation:sslPulse 2.4s infinite}
@@ -267,7 +271,7 @@ body.index main{background:#FAF4EB}
 #ssl-home .rv::-webkit-scrollbar{display:none}
 #ssl-home .rc{flex:0 0 min(80%,300px);scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0}
 #ssl-home .rc .stars svg{width:14px;height:14px}
-#ssl-home .rc p{font-family:var(--d);font-weight:700;color:var(--wine);font-size:17px;line-height:1.55;margin-top:8px}
+#ssl-home .rc p{font-family:var(--d);font-weight:900;color:var(--wine);font-size:17px;line-height:1.55;margin-top:8px}
 #ssl-home .rc cite{display:block;font-style:normal;font-size:13px;color:var(--gold);margin-top:8px}
 @media(min-width:768px){#ssl-home .vgrid{grid-template-columns:repeat(2,minmax(0,340px))}#ssl-home .rv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:14px 0 0}}
 
@@ -292,3 +296,24 @@ body.index main{background:#FAF4EB}
 #ssl-sticky button[disabled]{background:#CDBFAE;cursor:default}
 @media(min-width:860px){#ssl-sticky{inset-inline:auto;left:24px;bottom:24px;border:1px solid var(--line);border-radius:18px;width:420px}}
 @media (prefers-reduced-motion:reduce){#ssl-home *,#ssl-sticky{animation:none!important;transition:none!important}}
+
+#ssl-home .nfc,#ssl-home section[aria-labelledby="ssl-voices-h"],#ssl-home .closing{content-visibility:auto;contain-intrinsic-size:auto 800px}
+/* قيّمي تجربتكِ */
+#ssl-home .rate-box{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;display:grid;gap:12px;position:relative;overflow:hidden}
+#ssl-home .rate-box::before{content:"";position:absolute;inset:6px;border:1px solid rgba(176,141,76,.25);border-radius:15px;pointer-events:none}
+#ssl-home .rate-box h3{font-size:clamp(22px,3.4vw,28px);font-weight:900}
+#ssl-home .rate-box .sub{color:var(--mut);font-size:14.5px;margin-top:-4px}
+#ssl-home .rstars{display:flex;gap:6px;direction:ltr;justify-content:flex-end}
+#ssl-home .rstars button{width:46px;height:46px;border:0;background:none;padding:4px;color:#DCCFBE;transition:transform .15s,color .15s}
+#ssl-home .rstars button svg{width:100%;height:100%}
+#ssl-home .rstars button.on{color:var(--gold)}
+#ssl-home .rstars button:active{transform:scale(.9)}
+#ssl-home .rstars-lbl{font-size:13.5px;color:var(--wine);font-weight:700;min-height:1.4em;text-align:right}
+#ssl-home .rate-box input,#ssl-home .rate-box textarea{width:100%;font:400 16px/1.5 var(--s);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;outline:0;transition:border-color .2s;direction:rtl}
+#ssl-home .rate-box textarea{min-height:96px;resize:vertical}
+#ssl-home .rate-box input:focus,#ssl-home .rate-box textarea:focus{border-color:var(--gold)}
+#ssl-home .rate-box .btn{width:100%}
+#ssl-home .rate-box .err{color:#A3242F;font-size:13.5px;min-height:1.2em;margin-top:-4px}
+#ssl-home .rate-box .ok{display:none;text-align:center;color:var(--wine);font-weight:700;padding:10px 0}
+#ssl-home .rate-box.sent form{display:none}#ssl-home .rate-box.sent .ok{display:block}
+@media(min-width:768px){#ssl-home .rate-box{max-width:620px;margin-inline:auto;padding:26px}}

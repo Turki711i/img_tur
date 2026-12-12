@@ -93,6 +93,7 @@ const CFG={
  box:{id:'1721311367',price:286.35,details:'/pages/lp1304367330/1877159826'},
  rating:{value:'4.94',count:239,source:'من تقييمات منتجنا على انستقرام'},
  customers:250,
+ whatsapp:'966554693366',
  discount:0.10, minItems:4,
  /* بوكس يشبهك: القائمة الفعلية تُقرأ مباشرة من عرض سلة "كوّني بوكسك" (المنتج المرجعي أدناه مشارك فيه).
     الترتيب هنا للعرض فقط، وأي منتج تضيفينه للعرض في سلة يظهر تلقائياً، وأي منتج تشيلينه يختفي */
@@ -124,7 +125,7 @@ const P={
  '356016705':['رينبو السلطانة زبدة الجسم المخفوقة',33.35,'other/1111862334/1f65ff67-bbfb-453b-81c8-530658ce1f34'],
  '774785293':['فروتي السلطانة | مقشّر المارشميلو بالبرتقال والجزر',20.7,'other/1111862334/cbe68bbf-0278-4811-9a2c-c50308abbe49']
 };
-const DB={};for(const id in P){const [name,price,img]=P[id];DB[id]={id,name,price,img:IMG+img+'-standard.webp',url:'/-/p'+id,ok:true}}
+const DB={};for(const id in P){const [name,price,img]=P[id];DB[id]={id,name,price,img:IMG+img+'-thumbnail.webp',url:'/-/p'+id,ok:true}}
 
 /* ===== أدوات ===== */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -148,13 +149,13 @@ const TRUST=[['<path d="M5 14h28v24H5z"/><path d="M33 22h9l7 8v8H33z"/><circle c
 const box=DB[CFG.box.id];
 let N=CFG.minItems,DISC=CFG.discount,POOL=CFG.build.filter(id=>DB[id]);
 const nS=()=>`<span data-n>${N}</span>`,dS=()=>`<span data-d>${Math.round(DISC*100)}</span>`;
-const card=id=>`<button class="bp" type="button" aria-pressed="false" data-id="${id}"><span class="ck">✓</span><img src="${DB[id].img}" data-img="${id}" alt="" loading="lazy"><span class="t"><span class="n">${esc(DB[id].name)}</span><span class="p" data-price="${id}">${M(DB[id].price)}</span><span class="a">أضيفيها للبوكس</span></span></button>`;
+const card=id=>`<button class="bp" type="button" aria-pressed="false" data-id="${id}"><span class="ck">✓</span><img src="${DB[id].img}" data-img="${id}" alt="" loading="lazy" decoding="async"><span class="t"><span class="n">${esc(DB[id].name)}</span><span class="p" data-price="${id}">${M(DB[id].price)}</span><span class="a">أضيفيها للبوكس</span></span></button>`;
 function tpl(){return `
 <div class="ann">بوكس يشبهك: اختاري <b>${nS()} منتجات أو أكثر</b> وخصم <b>${dS()}%</b> يُطبّق تلقائياً<a href="#ssl-build">اختاري الآن</a></div>
 <section class="in hero" aria-label="بوكس الألوفيرا المتكامل">
  <div class="hmedia">
   <svg class="key" viewBox="0 0 40 54" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FAF4EB" stroke="#B08D4C" stroke-width="1.5"/><circle cx="20" cy="17" r="6.2" fill="#5E1A26"/><path d="M16.3 20 13.8 33.5h12.4L23.7 20Z" fill="#5E1A26"/></svg>
-  <a class="arch" href="${CFG.box.details}" data-ssl="hero_media" aria-label="تفاصيل بوكس الألوفيرا"><video muted autoplay loop playsinline preload="metadata" poster="${A('video/aloe-box-poster.webp')}" src="${A('video/aloe-box-loop.mp4')}" aria-hidden="true"></video></a>
+  <a class="arch" href="${CFG.box.details}" data-ssl="hero_media" aria-label="تفاصيل بوكس الألوفيرا"><video muted loop playsinline preload="none" poster="${A('video/aloe-box-poster.webp')}" data-src="${A('video/aloe-box-loop.mp4')}" aria-hidden="true"></video></a>
  </div>
  <div class="hcopy">
   <span class="badge"><i></i>متصدّر خزانة السلطانة</span>
@@ -170,7 +171,7 @@ function tpl(){return `
 
 <section class="in sec" aria-labelledby="ssl-cats-h">
  <div class="head"><div><p class="eb">أدراج الخزانة</p><h2 class="h2" id="ssl-cats-h">تسوّقي حسب القسم</h2></div><a class="more" href="/latest-products">كل المنتجات</a></div>
- <div class="cats">${CFG.cats.map(c=>{const [k,v]=c[2].split(':');const src=k==='p'?DB[v].img:A(v);return `<a class="cat" href="${c[1]}" data-ssl="cat" data-label="${esc(c[0])}"><div class="ph"><img src="${src}" alt="" loading="lazy" ${k==='p'?`data-img="${v}"`:''}></div><b>${c[0]}</b></a>`}).join('')}</div>
+ <div class="cats">${CFG.cats.map(c=>{const [k,v]=c[2].split(':');const src=k==='p'?DB[v].img:A(v);return `<a class="cat" href="${c[1]}" data-ssl="cat" data-label="${esc(c[0])}"><div class="ph"><img src="${src}" alt="" loading="lazy" decoding="async" ${k==='p'?`data-img="${v}"`:''}></div><b>${c[0]}</b></a>`}).join('')}</div>
 </section>
 
 <section class="tw" aria-label="مناشف السلطانة">
@@ -182,7 +183,7 @@ function tpl(){return `
    <p class="lead">طقم مناشف بتطريز التاج، يجمع منشفة الجسم والشعر والوجه في لمسة واحدة.</p>
    <div class="twprice" data-price="${CFG.towels.main}">${M(DB[CFG.towels.main].price)}</div>
    <div class="twbtns"><button class="btn gold" type="button" data-add="${CFG.towels.main}">أضيفي الطقم للسلة</button><a class="ghost" href="/-/c835035158" data-ssl="towels_all">كل المناشف</a></div>
-   <div class="twlist">${CFG.towels.more.map(id=>`<a class="mini" href="${DB[id].url}" data-ssl="towels_item"><img src="${DB[id].img}" data-img="${id}" alt="" loading="lazy"><div><b>${esc(DB[id].name)}</b><span data-price="${id}">${M(DB[id].price)}</span></div></a>`).join('')}</div>
+   <div class="twlist">${CFG.towels.more.map(id=>`<a class="mini" href="${DB[id].url}" data-ssl="towels_item"><img src="${DB[id].img}" data-img="${id}" alt="" loading="lazy" decoding="async"><div><b>${esc(DB[id].name)}</b><span data-price="${id}">${M(DB[id].price)}</span></div></a>`).join('')}</div>
   </div>
  </div>
 </section>
@@ -213,7 +214,7 @@ function tpl(){return `
 
 <section class="nfc" aria-labelledby="ssl-nfc-h">
  <div class="in">
-  <div class="necks">${CFG.necks.map(id=>`<a class="neck" href="${DB[id].url}" data-ssl="neck"><div class="ph"><img src="${DB[id].img}" data-img="${id}" alt="" loading="lazy"></div><b>${esc(DB[id].name)}</b><span data-price="${id}">${M(DB[id].price)}</span></a>`).join('')}</div>
+  <div class="necks">${CFG.necks.map(id=>`<a class="neck" href="${DB[id].url}" data-ssl="neck"><div class="ph"><img src="${DB[id].img}" data-img="${id}" alt="" loading="lazy" decoding="async"></div><b>${esc(DB[id].name)}</b><span data-price="${id}">${M(DB[id].price)}</span></a>`).join('')}</div>
   <div>
    <p class="eb">إكسسوارات السلطانة</p>
    <h2 class="h2" id="ssl-nfc-h">عقد يحمل سرّكِ</h2>
@@ -228,6 +229,19 @@ function tpl(){return `
  <p class="eb">بأصواتهن وكلماتهن</p><h2 class="h2" id="ssl-voices-h">همسات السلطانات</h2>
  <div class="vgrid">${CFG.voices.map(v=>`<div class="vc"><div class="who"><div class="av">${v[0][0]}</div><div><div class="nm2">${v[0]}</div><div class="ct">${esc(v[1])}</div></div></div><div class="pl"><button class="play" type="button" aria-label="تشغيل تسجيل ${v[0]}"></button><div class="wave">${v[4].map(h=>`<i style="height:${h}%"></i>`).join('')}</div><span class="dur">${v[2]}</span></div><audio preload="none" src="${A(v[3])}"></audio></div>`).join('')}</div>
  <div class="rv">${CFG.reviews.map(r=>`<figure class="rc"><span class="stars">${STAR.repeat(5)}</span><p>“${esc(r[0])}”</p><cite>${esc(r[1])}</cite></figure>`).join('')}</div>
+ <div class="rate-box" id="ssl-rate">
+  <form novalidate>
+   <h3>قيّمي تجربتكِ</h3>
+   <p class="sub">رأيكِ يوصلنا مباشرة على واتساب، ويساعد السلطانات يختارون.</p>
+   <div class="rstars" role="radiogroup" aria-label="التقييم من 5">${[5,4,3,2,1].map(n=>`<button type="button" role="radio" aria-checked="false" aria-label="${n} من 5" data-n="${n}">${STAR}</button>`).join('')}</div>
+   <div class="rstars-lbl" aria-live="polite"></div>
+   <input name="nm" maxlength="40" autocomplete="name" placeholder="اسمكِ (اختياري)">
+   <textarea name="tx" maxlength="500" placeholder="اكتبي رأيكِ في المنتج أو تجربتكِ مع المتجر"></textarea>
+   <p class="err" aria-live="assertive"></p>
+   <button class="btn" type="submit">أرسلي تقييمكِ عبر واتساب</button>
+  </form>
+  <p class="ok">شكراً يا سلطانة، وصلنا رأيكِ.</p>
+ </div>
 </section>
 
 <section class="closing"><img class="clogo" src="${A('home/logo-gold.webp')}" alt="" width="120" height="102" loading="lazy"><h2>لكلّ سلطانة سرّ</h2><p>ابدئي بخزانتكِ اليوم، أو اهديها لمن تحبين.</p><button class="btn gold" type="button" data-addbox>أضيفي بوكس الألوفيرا للسلة</button></section>`}
@@ -244,7 +258,8 @@ function mount(){
  st.innerHTML=`<img alt="" data-s="img"><div class="st"><b data-s="name"></b><span data-s="sub"></span></div><button type="button" data-s="btn"></button>`;
  document.body.append(st);
  document.body.classList.add('ssl-on');
- wire(st);
+ wire(st);rating();
+ try{performance.mark('ssl-mounted')}catch(e){}
  if(location.hash==='#ssl-build')setTimeout(()=>$('#ssl-build')?.scrollIntoView(),300);
  return true;
 }
@@ -303,6 +318,7 @@ function wire(st){
   sBtn.textContent={box:'أضيفي للسلة',add:'أضيفي للسلة',wait:`${n} / ${N}`,go:'أكملي البوكس'}[mode];sBtn.dataset.mode=mode;sBtn.disabled=mode==='wait';
   const on=heroOut&&!(inBuild&&desk.matches);st.classList.toggle('on',on);st.setAttribute('aria-hidden',String(!on));
  }
+ root._sync=sync;
  sBtn.addEventListener('click',()=>{const m=sBtn.dataset.mode;track('ssl_sticky_click',{ssl_mode:m});if(m==='box')addBox(sBtn,'sticky');else if(m==='add')addB.click();else $('#ssl-build').scrollIntoView({behavior:'smooth'})});
  desk.addEventListener?.('change',sync);
  new IntersectionObserver(([e])=>{heroOut=!e.isIntersecting&&e.boundingClientRect.top<0;sync()}).observe($('.hcopy .ctas',root));
@@ -312,10 +328,15 @@ function wire(st){
  bn();addEventListener('resize',bn,{passive:true});setTimeout(bn,1500);
  draw();
 
- /* الفيديو: يوقف خارج الشاشة، ويحترم تقليل الحركة وتوفير البيانات */
+ /* الفيديو: يتحمّل بعد اكتمال الصفحة وفي وقت فراغ المتصفح، ويوقف خارج الشاشة، ويحترم تقليل الحركة وتوفير البيانات */
  const v=$('video',root);
- if(matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData){v.removeAttribute('autoplay');v.preload='none'}
- else new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?v.play().catch(()=>{}):v.pause()),{threshold:.15}).observe(v);
+ if(!(matchMedia('(prefers-reduced-motion: reduce)').matches||navigator.connection?.saveData)){
+  let vis=true;
+  const go=()=>{if(v.src)return;v.src=v.dataset.src;v.preload='auto';if(vis)v.play().catch(()=>{})};
+  const idle=()=>(window.requestIdleCallback||((f)=>setTimeout(f,300)))(go,{timeout:2500});
+  document.readyState==='complete'?idle():addEventListener('load',idle,{once:true});
+  new IntersectionObserver(es=>es.forEach(e=>{vis=e.isIntersecting;if(!v.src)return;vis?v.play().catch(()=>{}):v.pause()}),{threshold:.15}).observe(v);
+ }
 
  /* التسجيلات */
  const PLAY='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>',PAUSE='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
@@ -324,6 +345,25 @@ function wire(st){
   a.addEventListener('timeupdate',()=>{if(!a.duration)return;const k=Math.round(a.currentTime/a.duration*w.length);w.forEach((x,j)=>x.classList.toggle('on',j<k));d.textContent=fmt(a.duration-a.currentTime)});
   a.addEventListener('pause',()=>b.innerHTML=PLAY);a.addEventListener('ended',()=>w.forEach(x=>x.classList.remove('on')));
   b.addEventListener('click',async()=>{if(a.paused){vcs.forEach(o=>{const oa=$('audio',o);if(oa!==a)oa.pause()});try{await a.play();b.innerHTML=PAUSE;track('ssl_voice_play',{ssl_voice:i+1})}catch(e){}}else a.pause()})});
+}
+
+/* ===== التقييم عبر واتساب ===== */
+function rating(){
+ const box=$('#ssl-rate',root);if(!box)return;const f=$('form',box),stars=$$('.rstars button',box),lbl=$('.rstars-lbl',box),err=$('.err',box);
+ const words={1:'ما عجبني',2:'مقبول',3:'جيد',4:'جميل',5:'رهيب'};let val=0;
+ /* ترتيب النجوم 5..1 من اليسار، فتمتلئ من اليمين مثل القراءة العربية */
+ const paint=n=>stars.forEach(b=>{const k=+b.dataset.n;b.classList.toggle('on',k<=n);b.setAttribute('aria-checked',String(k===val))});
+ stars.forEach(b=>{b.addEventListener('click',()=>{val=+b.dataset.n;paint(val);lbl.textContent=words[val];err.textContent=''});b.addEventListener('mouseenter',()=>paint(+b.dataset.n));b.addEventListener('mouseleave',()=>paint(val))});
+ f.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(!val){err.textContent='اختاري عدد النجوم أول';return}
+  const nm=f.nm.value.trim().slice(0,40),tx=f.tx.value.trim().slice(0,500);
+  const msg=`تقييم جديد من موقع أسرار السلطانة\nالتقييم: ${'★'.repeat(val)}${'☆'.repeat(5-val)} (${val}/5)`+(nm?`\nالاسم: ${nm}`:'')+(tx?`\nالرأي: ${tx}`:'');
+  const url=`https://wa.me/${CFG.whatsapp}?text=${encodeURIComponent(msg)}`;
+  track('ssl_rating_submit',{ssl_stars:val,ssl_has_text:!!tx});
+  const w=window.open(url,'_blank','noopener');if(!w)location.href=url;
+  box.classList.add('sent');
+ });
 }
 
 /* ===== تحديث البيانات من سلة ===== */
@@ -335,7 +375,7 @@ async function refresh(){
    const d=DB[String(p.id)];if(!d)continue;
    const price=+(p.price??p.sale_price??p.regular_price);if(price>0)d.price=price;
    d.ok=p.is_available!==false&&!p.is_out_of_stock;
-   if(p.image?.url)d.img=p.image.url.replace(/-thumbnail\.(\w+)$/,'-standard.$1');
+   if(p.image?.url)d.img=p.image.url;
    if(p.url)d.url=p.url;if(p.has_options)d.opts=true;
   }
   if(!root)return;
@@ -357,7 +397,7 @@ async function offer(){
  N=+o.buy.min_items||N;DISC=(+o.get?.discount_amount||DISC*100)/100;
  const live=o.buy.products.map(p=>{const id=String(p.id);
   const d=DB[id]||(DB[id]={id,url:'/-/p'+id});d.name=p.name;d.price=+(p.sale_price?.amount||p.price?.amount)||d.price;d.ok=p.is_available!==false;
-  if(p.thumbnail)d.img=p.thumbnail.replace(/-thumbnail\.(\w+)$/,'-standard.$1');if(p.url)d.url=p.url;return id});
+  if(p.thumbnail)d.img=p.thumbnail;if(p.url)d.url=p.url;return id});
  const next=[...CFG.build.filter(id=>live.includes(id)),...live.filter(id=>!CFG.build.includes(id))];
  if(next.join()!==POOL.join()){POOL=next;const g=$('.bgrid',root);const keep=root._picked;for(let i=keep.length-1;i>=0;i--)if(!POOL.includes(keep[i]))keep.splice(i,1);g.innerHTML=POOL.map(card).join('')}
  $$('[data-n]',root).forEach(e=>e.textContent=N);$$('[data-d]',root).forEach(e=>e.textContent=Math.round(DISC*100));
@@ -367,6 +407,11 @@ async function offer(){
 function start(){
  if(!document.body.classList.contains('index'))return;
  try{if(!mount())return}catch(e){console.error('[ssl] mount',e);document.body.classList.remove('ssl-on');return}
+ /* لو أعاد القالب رسم المحتوى وحذف الواجهة، نرجّعها فوراً */
+ let q=0;const main=$('main');
+ if(main)new MutationObserver(()=>{if(q||document.getElementById('ssl-home'))return;q=setTimeout(()=>{q=0;if(!document.getElementById('ssl-home')){$('#ssl-sticky')?.remove();root=null;try{mount();refresh()}catch(e){console.warn('[ssl] remount',e)}}},50)}).observe(main,{childList:true});
+ /* الرجوع للصفحة من زر الرجوع (bfcache): نحدّث الشريط والفيديو */
+ addEventListener('pageshow',e=>{if(e.persisted&&root){root._sync?.();$('video',root)?.play?.().catch(()=>{})}});
  const go=()=>refresh();
  window.salla?.onReady?salla.onReady(go):window.addEventListener('load',go,{once:true});
 }
